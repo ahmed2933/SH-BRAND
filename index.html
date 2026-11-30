@@ -3,80 +3,1251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SH Brand</title>
+  <title>Sh Brand | كولكشن 2027 الفاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body {
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EDE2;
+      --primary: #1C1917;
+      --primary-light: #292524;
+      --accent: #B8860B;
+      --accent-hover: #9A6F08;
+      --accent-soft: rgba(184, 134, 11, 0.12);
+      --text: #1C1917;
+      --text-muted: #6B6257;
+      --border: #E6DEC8;
+      --success: #15803D;
+      --danger: #B91C1C;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5efe6;
-      color: #1c1917;
-      text-align: center;
-      padding: 40px 20px;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
     }
-    .card {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-    img.logo {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 16px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-    }
-    p {
-      margin: 0 0 24px;
-      color: #57534e;
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      padding-bottom: 80px;
     }
-    .btn {
-      display: inline-block;
-      background: #1c1917;
-      color: #ffffff;
+
+    /* Top Promo Bar */
+    .top-bar {
+      background: var(--primary);
+      color: #F5E6C4;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), #3F372F);
+      color: #E6C27A;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      border: 1px solid var(--accent);
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 40px 10px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-box span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, #1C1917 0%, #2F2924 60%, #4A3B28 100%);
+      border-radius: 24px;
+      padding: 44px 36px;
+      color: #FFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(230, 194, 122, 0.16);
+      color: #F3D08A;
+      border: 1px solid rgba(230, 194, 122, 0.4);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hero-card h2 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.25;
+      max-width: 620px;
+    }
+
+    .hero-card p {
+      color: #D6CFC7;
+      max-width: 540px;
+      font-size: 1rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C8961E, #A6780E);
+      color: #FFF;
+      border: none;
       padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.35);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Categories */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 28px 0 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-head h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--primary);
+      color: #F5E6C4;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 260px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .discount-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .wish-btn.active {
+      color: var(--danger);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .product-cat {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .product-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .price-final {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .price-old {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Drawers & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-alt);
+      border: none;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      font-weight: bold;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Shipping Progress */
+    .shipping-bar-box {
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #E2D9C8;
+      border-radius: 99px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: 0.3s;
+    }
+
+    /* Cart Items */
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h5 {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Forms */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-group input, .form-group select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+
+    .summary-box {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .whatsapp-btn {
+      background: #16A34A;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Account Tabs */
+    .acc-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .acc-tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .acc-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .vip-card {
+      background: linear-gradient(135deg, #1C1917, #3E3326);
+      color: #F5E6C4;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--accent);
+    }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      justify-content: space-around;
+      z-index: 150;
+    }
+
+    .mobile-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 50px auto 0;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .search-box { display: none; }
+      .hero-card { padding: 30px 22px; }
+      .hero-card h2 { font-size: 1.55rem; }
+      .mobile-nav { display: flex; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="logo.jpg" alt="SH Brand Logo" class="logo" />
-    <h1>SH Brand</h1>
-    <p>أهلاً بك في متجر SH Brand — تشكيلة مختارة بعناية وجودة عالية.</p>
-    <a href="#products" class="btn">تصفح المنتجات</a>
 
-    <section id="products" style="margin-top: 24px; padding: 16px; background: #ffffff; border-radius: 12px; text-align: right;">
-      <h2 style="margin-top: 0;">المنتجات</h2>
-
-      <div style="border: 1px solid #e5e5e5; border-radius: 10px; padding: 14px; margin-top: 12px;">
-        <img src="prod-1.jpg" alt="إسدال ستان SH Brand" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
-        <span style="display: inline-block; background: #dc2626; color: #ffffff; font-size: 12px; font-weight: bold; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;">خصم 10%</span>
-        <h3 style="margin: 0 0 6px 0;">إسدال ستان SH Brand</h3>
-        <p style="margin: 0 0 6px 0; color: #57534e;">الخامة: ستان</p>
-        <p style="margin: 0 0 12px 0; font-weight: bold; color: #1c1917;">
-          السعر بعد الخصم: 765 ج.م
-          <span style="text-decoration: line-through; color: #78716c; font-weight: normal; margin-right: 8px;">850 ج.م</span>
-        </p>
-        <a
-          href="https://wa.me/201091882088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%3A%20%D8%A5%D8%B3%D8%AF%D8%A7%D9%84%20%D8%B3%D8%AA%D8%A7%D9%86%20SH%20Brand%20(%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20765%20%D8%AC.%D9%85)"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="display: block; text-align: center; background: #16a34a; color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: bold;"
-       >
-          اطلب عبر واتساب
-        </a>
-      </div>
-    </section>
+  <div class="top-bar">
+    ✨ التوصيل متاح حالياً داخل الإسكندرية فقط (30 ج.م) — وتوصيل مجاني للطلبات فوق 1000 ج.م ✨
   </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">SH</div>
+        <div class="brand-text">
+          <h1>Sh Brand</h1>
+          <span>COLLECTION 2027</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحثي عن إسدال ستان، استقبال، بنطلون..." oninput="renderProducts()">
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openDrawer('accountOverlay')">
+          <span>👤</span>
+          <span id="headerUserLabel">حسابي</span>
+        </button>
+        <button class="icon-btn" onclick="openDrawer('cartOverlay')">
+          <span>🛍️</span>
+          <span>السلة</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="hero-tag">تشكيلة 2027 الحصرية — الإسكندرية</span>
+      <h2>أناقة الإسدالات الفاخرة بتصميم عصري يليق بكل مناسباتك</h2>
+      <p>خامات ستان ملكي وكريب مستورد بتفصيل متقن يمنحك الراحة والفخامة في كل تفصيلة، مع توصيل سريع لباب بيتك في الإسكندرية.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">تسوقي الكولكشن الآن</button>
+        <button class="btn-outline-light" onclick="openDrawer('accountOverlay')">عضوية VIP & سجل الطلبات</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="shopSection">
+    <div class="section-head">
+      <h3>أقسام متجر Sh Brand</h3>
+      <div class="categories" id="categoryTabs">
+        <button class="cat-pill active" onclick="setCategory('الكل', this)">الكل</button>
+        <button class="cat-pill" onclick="setCategory('إسدالات ستان فاخر', this)">إسدالات ستان فاخر</button>
+        <button class="cat-pill" onclick="setCategory('إسدالات استقبال وخروج', this)">إسدالات استقبال وخروج</button>
+        <button class="cat-pill" onclick="setCategory('بناطيل وكاجوال', this)">بناطيل وكاجوال</button>
+        <button class="cat-pill" onclick="setCategory('عروض 2027', this)">عروض 2027 🔥</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <footer>
+    <strong>Sh Brand © 2027</strong> — وجهتك الأولى لأرقى الإسدالات والأزياء النسائية في الإسكندرية<br>
+    للطلبات والاستفسارات السريعة عبر واتساب: <strong>01091882088</strong>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})"><span>🏠</span>الرئيسية</button>
+    <button onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})"><span>✨</span>الأقسام</button>
+    <button onclick="openDrawer('cartOverlay')"><span>🛍️</span>السلة (<span id="mobileCartCount">0</span>)</button>
+    <button onclick="openDrawer('accountOverlay')"><span>👤</span>حسابي</button>
+  </nav>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event, 'cartOverlay')">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h4>🛍️ سلة التسوق</h4>
+        <button class="close-btn" onclick="closeDrawer('cartOverlay')">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="shipping-bar-box">
+          <div id="shippingMsg">أضيفي منتجات بـ 1000 ج.م للحصول على توصيل مجاني!</div>
+          <div class="progress-track"><div class="progress-fill" id="shippingProgress"></div></div>
+        </div>
+
+        <div id="cartItemsList"></div>
+
+        <div id="checkoutForm" style="display:none; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label>الاسم بالكامل</label>
+            <input type="text" id="custName" placeholder="اكتبي اسمك هنا">
+          </div>
+          <div class="form-group">
+            <label>رقم الموبايل (واتساب)</label>
+            <input type="tel" id="custPhone" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>المنطقة داخل الإسكندرية (التوصيل متاح للإسكندرية فقط)</label>
+            <select id="custArea">
+              <option value="المنتزه">المنتزه</option>
+              <option value="ميامي">ميامي</option>
+              <option value="سيدي بشر">سيدي بشر</option>
+              <option value="لوران">لوران</option>
+              <option value="سان ستيفانو">سان ستيفانو</option>
+              <option value="جليم">جليم</option>
+              <option value="سموحة">سموحة</option>
+              <option value="سيدي جابر">سيدي جابر</option>
+              <option value="كفر عبده">كفر عبده</option>
+              <option value="محطة الرمل">محطة الرمل</option>
+              <option value="العجمي">العجمي</option>
+              <option value="منطقة أخرى بالإسكندرية">منطقة أخرى بالإسكندرية</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>العنوان بالتفصيل</label>
+            <input type="text" id="custAddress" placeholder="اسم الشارع، رقم العقار، علامة مميزة">
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row"><span>المجموع الفرعي:</span><span id="subTotalText">0 ج.م</span></div>
+            <div class="summary-row"><span>توصيل الإسكندرية:</span><span id="shippingText">30 ج.م</span></div>
+            <div class="summary-row summary-total"><span>الإجمالي النهائي:</span><span id="finalTotalText">0 ج.م</span></div>
+          </div>
+
+          <button class="whatsapp-btn" onclick="completeOrder()">
+            <span>إرسال الطلب عبر واتساب الآن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Account Drawer -->
+  <div class="overlay" id="accountOverlay" onclick="closeOnBackdrop(event, 'accountOverlay')">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h4>👤 حساب العميل - Sh Brand</h4>
+        <button class="close-btn" onclick="closeDrawer('accountOverlay')">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="vip-card">
+          <div style="font-size:0.8rem; opacity:0.85;">عضوية Sh Brand VIP 2027</div>
+          <div style="font-size:1.25rem; font-weight:900; margin:4px 0;" id="vipUserName">زائرة مميزة</div>
+          <div style="font-size:0.85rem;">نقاط الولاء المكتسبة: <strong id="vipPoints">0</strong> نقطة ✨</div>
+        </div>
+
+        <div class="acc-tabs">
+          <button class="acc-tab active" onclick="switchAccTab('profile', this)">بياناتي</button>
+          <button class="acc-tab" onclick="switchAccTab('orders', this)">طلباتي</button>
+          <button class="acc-tab" onclick="switchAccTab('wishlist', this)">المفضلة</button>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="tab-profile" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" id="accName" placeholder="الاسم بالكامل">
+          </div>
+          <div class="form-group">
+            <label>رقم الموبايل</label>
+            <input type="tel" id="accPhone" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>الحي / المنطقة في الإسكندرية</label>
+            <input type="text" id="accArea" placeholder="مثال: سموحة / المنتزه">
+          </div>
+          <div class="form-group">
+            <label>العنوان المحفوظ</label>
+            <input type="text" id="accAddress" placeholder="العنوان بالتفصيل لتسهيل الطلب">
+          </div>
+          <button class="btn-gold" onclick="saveProfile()">حفظ بيانات الحساب</button>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="tab-orders" style="display:none; flex-direction:column; gap:10px;"></div>
+
+        <!-- Wishlist Tab -->
+        <div id="tab-wishlist" style="display:none; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_WHATSAPP = "201091882088";
+    const SHIPPING_FEE = 30;
+    const FREE_SHIPPING_THRESHOLD = 1000;
+
+    const products = [
+      {
+        id: 1,
+        name: "إسدال حريمي ستان ملكي فاخر",
+        category: "إسدالات ستان فاخر",
+        price: 950,
+        discount: 15,
+        desc: "ستان ناعم عالي الجودة بلمعة راقية وقصة واسعة مريحة للاستقبال والمناسبات.",
+        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "إسدال حريمي ستان حريري انسيابي",
+        category: "إسدالات ستان فاخر",
+        price: 850,
+        discount: 10,
+        desc: "تصميم عصري خفيف وبارد على الجسم مع طرحة متصلة لسهولة الارتداء.",
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "بنطلون كاروهات عصري (One Size)",
+        category: "بناطيل وكاجوال",
+        price: 380,
+        discount: 10,
+        desc: "قصة مريحة وعملية خامة ممتازة تناسب الخروجات اليومية بكل أناقة.",
+        image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "إسدال استقبال مطرز كولكشن 2027",
+        category: "إسدالات استقبال وخروج",
+        price: 1100,
+        discount: 15,
+        desc: "تطريز ذهبي هادئ على الأكمام والصدر لإطلالة ملكية في العزومات.",
+        image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "إسدال كريب ملكي أسود كلاسيك",
+        category: "إسدالات استقبال وخروج",
+        price: 780,
+        discount: 10,
+        desc: "قماش كريب لا يتجعد بسهولة مع تفصيل انسيابي يناسب جميع المقاسات.",
+        image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "طقم إسدال وطرحة ستان VIP",
+        category: "عروض 2027",
+        price: 1250,
+        discount: 20,
+        desc: "باكيدج الـ VIP المميز شامبين مع طرحة إضافية وتغليف هدايا فاخر.",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let activeCategory = "الكل";
+    let cart = JSON.parse(localStorage.getItem("sh_cart_2027")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("sh_wish_2027")) || [];
+    let userProfile = JSON.parse(localStorage.getItem("sh_user_2027")) || { name: "", phone: "", area: "المنتزه", address: "", points: 0 };
+    let orderHistory = JSON.parse(localStorage.getItem("sh_orders_2027")) || [];
+
+    function getFinalPrice(p) {
+      return Math.round(p.price * (1 - p.discount / 100));
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const finalPrice = getFinalPrice(p);
+        const isWished = wishlist.includes(p.id);
+        return `
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              ${p.discount > 0 ? `<span class="discount-tag">خصم ${p.discount}%</span>` : ""}
+              <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.id})">
+                ${isWished ? '❤️' : '🤍'}
+              </button>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">${p.category}</span>
+              <h4 class="product-title">${p.name}</h4>
+              <p class="product-desc">${p.desc}</p>
+              <div class="price-row">
+                <span class="price-final">${finalPrice} ج.م</span>
+                ${p.discount > 0 ? `<span class="price-old">${p.price} ج.م</span>` : ""}
+              </div>
+              <button class="add-cart-btn" onclick="addToCart(${p.id})">+ أضيفي للسلة</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      openDrawer('cartOverlay');
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("sh_cart_2027", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").innerText = totalQty;
+      document.getElementById("mobileCartCount").innerText = totalQty;
+
+      const list = document.getElementById("cartItemsList");
+      const form = document.getElementById("checkoutForm");
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">سلة التسوق فارغة حالياً ✨</p>`;
+        form.style.display = "none";
+        document.getElementById("shippingMsg").innerText = "أضيفي منتجات بـ 1000 ج.م للحصول على توصيل مجاني!";
+        document.getElementById("shippingProgress").style.width = "0%";
+        return;
+      }
+
+      form.style.display = "flex";
+      let subTotal = 0;
+
+      list.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        const unitPrice = getFinalPrice(p);
+        subTotal += unitPrice * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.name}">
+            <div class="cart-item-info">
+              <h5>${p.name}</h5>
+              <div style="font-size:0.85rem; color:var(--accent); font-weight:700;">${unitPrice} ج.م</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+                <strong>${item.qty}</strong>
+                <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const isFreeShipping = subTotal > FREE_SHIPPING_THRESHOLD;
+      const shipping = isFreeShipping ? 0 : SHIPPING_FEE;
+      const finalTotal = subTotal + shipping;
+
+      const percent = Math.min(100, (subTotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById("shippingProgress").style.width = percent + "%";
+      document.getElementById("shippingMsg").innerText = isFreeShipping
+        ? "🎉 مبروك! حصلتي على توصيل مجاني داخل الإسكندرية"
+        : `متبقي ${FREE_SHIPPING_THRESHOLD - subTotal + 1} ج.م للحصول على توصيل مجاني!`;
+
+      document.getElementById("subTotalText").innerText = subTotal + " ج.م";
+      document.getElementById("shippingText").innerText = isFreeShipping ? "مجاني (0 ج.م)" : shipping + " ج.م";
+      document.getElementById("finalTotalText").innerText = finalTotal + " ج.م";
+    }
+
+    function completeOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const area = document.getElementById("custArea").value;
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("من فضلك اكتبي الاسم ورقم الموبايل والعنوان داخل الإسكندرية لإتمام الطلب.");
+        return;
+      }
+
+      let subTotal = 0;
+      const itemsText = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        const price = getFinalPrice(p);
+        subTotal += price * item.qty;
+        return `• ${p.name} (الكمية: ${item.qty}) = ${price * item.qty} ج.م`;
+      }).join("\n");
+
+      const shipping = subTotal > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const finalTotal = subTotal + shipping;
+      const orderId = "SH-" + Math.floor(1000 + Math.random() * 9000);
+
+      // Save order & loyalty points to account
+      orderHistory.unshift({
+        id: orderId,
+        date: new Date().toLocaleDateString("ar-EG"),
+        total: finalTotal,
+        itemsCount: cart.reduce((s, i) => s + i.qty, 0)
+      });
+      localStorage.setItem("sh_orders_2027", JSON.stringify(orderHistory));
+
+      userProfile.name = name;
+      userProfile.phone = phone;
+      userProfile.area = area;
+      userProfile.address = address;
+      userProfile.points = (userProfile.points || 0) + Math.floor(finalTotal / 10);
+      localStorage.setItem("sh_user_2027", JSON.stringify(userProfile));
+      loadProfileUI();
+
+      const msg = `✨ *طلب جديد من متجر Sh Brand 2027* ✨
+رقم الطلب: *${orderId}*
+-------------------------
+👤 *بيانات العميلة:*
+الاسم: ${name}
+الموبايل: ${phone}
+المنطقة: الإسكندرية - ${area}
+العنوان: ${address}
+-------------------------
+🛍️ *المنتجات المطلوبة:*
+${itemsText}
+-------------------------
+المجموع: ${subTotal} ج.م
+التوصيل: ${shipping === 0 ? "مجاني 🎉" : shipping + " ج.م"}
+*الإجمالي النهائي: ${finalTotal} ج.م*`;
+
+      const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(w => w !== id);
+      else wishlist.push(id);
+      localStorage.setItem("sh_wish_2027", JSON.stringify(wishlist));
+      renderProducts();
+      renderWishlistTab();
+    }
+
+    function saveProfile() {
+      userProfile.name = document.getElementById("accName").value.trim();
+      userProfile.phone = document.getElementById("accPhone").value.trim();
+      userProfile.area = document.getElementById("accArea").value.trim();
+      userProfile.address = document.getElementById("accAddress").value.trim();
+      localStorage.setItem("sh_user_2027", JSON.stringify(userProfile));
+      loadProfileUI();
+      alert("تم حفظ بيانات حسابك بنجاح ✅");
+    }
+
+    function loadProfileUI() {
+      document.getElementById("accName").value = userProfile.name || "";
+      document.getElementById("accPhone").value = userProfile.phone || "";
+      document.getElementById("accArea").value = userProfile.area || "";
+      document.getElementById("accAddress").value = userProfile.address || "";
+
+      if (userProfile.name) {
+        document.getElementById("custName").value = userProfile.name;
+        document.getElementById("vipUserName").innerText = userProfile.name;
+        document.getElementById("headerUserLabel").innerText = userProfile.name.split(" ")[0];
+      }
+      if (userProfile.phone) document.getElementById("custPhone").value = userProfile.phone;
+      if (userProfile.address) document.getElementById("custAddress").value = userProfile.address;
+      document.getElementById("vipPoints").innerText = userProfile.points || 0;
+    }
+
+    function switchAccTab(tab, btn) {
+      document.querySelectorAll(".acc-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-profile").style.display = tab === "profile" ? "flex" : "none";
+      document.getElementById("tab-orders").style.display = tab === "orders" ? "flex" : "none";
+      document.getElementById("tab-wishlist").style.display = tab === "wishlist" ? "flex" : "none";
+      if (tab === "orders") renderOrdersTab();
+      if (tab === "wishlist") renderWishlistTab();
+    }
+
+    function renderOrdersTab() {
+      const box = document.getElementById("tab-orders");
+      if (orderHistory.length === 0) {
+        box.innerHTML = `<p style="color:var(--text-muted); text-align:center;">لا توجد طلبات سابقة حتى الآن.</p>`;
+        return;
+      }
+      box.innerHTML = orderHistory.map(o => `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span>طلب #${o.id}</span>
+            <span style="color:var(--success);">تم الإرسال ✓</span>
+          </div>
+          <div style="color:var(--text-muted); margin-top:4px;">التاريخ: ${o.date} | عدد القطع: ${o.itemsCount}</div>
+          <div style="font-weight:800; margin-top:4px;">الإجمالي: ${o.total} ج.م</div>
+        </div>
+      `).join("");
+    }
+
+    function renderWishlistTab() {
+      const box = document.getElementById("tab-wishlist");
+      if (wishlist.length === 0) {
+        box.innerHTML = `<p style="color:var(--text-muted); text-align:center;">قائمة المفضلة فارغة.</p>`;
+        return;
+      }
+      box.innerHTML = wishlist.map(id => {
+        const p = products.find(prod => prod.id === id);
+        if (!p) return "";
+        return `
+          <div class="order-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>${p.name}</strong>
+              <div style="color:var(--accent); font-weight:700;">${getFinalPrice(p)} ج.م</div>
+            </div>
+            <button class="btn-gold" style="padding:6px 12px; font-size:0.8rem;" onclick="addToCart(${p.id})">أضيفي للسلة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDrawer(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeDrawer(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeDrawer(id);
+    }
+
+    // Init
+    loadProfileUI();
+    renderProducts();
+    renderCart();
+  </script>
 </body>
 </html>
