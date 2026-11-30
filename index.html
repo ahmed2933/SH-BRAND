@@ -81,17 +81,23 @@
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       background: linear-gradient(135deg, #1A1714, #2F261B);
-      color: #E6C27A;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 1.2rem;
       border: 1px solid var(--accent);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text h1 {
@@ -251,6 +257,22 @@
       box-shadow: 0 8px 20px rgba(200, 150, 30, 0.35);
     }
 
+    .btn-secondary-dark {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary-dark:hover {
+      border-color: var(--accent);
+    }
+
     .btn-outline-light {
       background: rgba(255, 255, 255, 0.06);
       color: #FFF;
@@ -406,6 +428,18 @@
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--primary-light);
+    }
+
+    .size-pill {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid rgba(200, 150, 30, 0.35);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
 
     .product-desc {
@@ -617,6 +651,38 @@
       border-color: var(--accent);
     }
 
+    .verify-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verify-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .verify-status.ok {
+      color: var(--success);
+    }
+
+    .verify-status.pending {
+      color: var(--primary);
+    }
+
+    .verify-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .verify-row input {
+      flex: 1;
+    }
+
     .summary-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -747,13 +813,13 @@
 <body>
 
   <div class="top-bar">
-    ✨ التوصيل متاح حالياً داخل الإسكندرية فقط (30 ج.م) — وتوصيل مجاني للطلبات فوق 1000 ج.م ✨
+    ✨ التوصيل متاح حالياً داخل الإسكندرية فقط (30 ج.م) — وتوصيل مجاني للطلبات فوق 1000 ج.م — المقاسات فري سايز ✨
   </div>
 
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <div class="brand-logo">SH</div>
+        <div class="brand-logo"><img src="./logo.jpg" alt="Sh Brand Logo"></div>
         <div class="brand-text">
           <h1>Sh Brand</h1>
           <span>COLLECTION 2027</span>
@@ -762,7 +828,7 @@
 
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="ابحثي عن إسدال ستان، استقبال، بنطلون..." oninput="renderProducts()">
+        <input type="text" id="searchInput" placeholder="ابحثي عن إسدال ستان، فري سايز..." oninput="renderProducts()">
       </div>
 
       <div class="nav-actions">
@@ -781,9 +847,9 @@
 
   <section class="hero">
     <div class="hero-card">
-      <span class="hero-tag">تشكيلة 2027 الحصرية — الإسكندرية</span>
+      <span class="hero-tag">تشكيلة 2027 الحصرية — الإسكندرية • فري سايز</span>
       <h2>أناقة الإسدالات الفاخرة بتصميم عصري يليق بكل مناسباتك</h2>
-      <p>خامات ستان ملكي وكريب مستورد بتفصيل متقن يمنحك الراحة والفخامة في كل تفصيلة، مع توصيل سريع لباب بيتك في الإسكندرية.</p>
+      <p>خامات ستان ملكي بتفصيل متقن ومقاسات فري سايز مريحة للجميع، مع توصيل سريع لباب بيتك في الإسكندرية.</p>
       <div class="hero-btns">
         <button class="btn-gold" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">تسوقي الكولكشن الآن</button>
         <button class="btn-outline-light" onclick="openDrawer('accountOverlay')">عضوية VIP & سجل الطلبات</button>
@@ -807,7 +873,7 @@
   </main>
 
   <footer>
-    <strong>Sh Brand © 2027</strong> — وجهتك الأولى لأرقى الإسدالات والأزياء النسائية في الإسكندرية<br>
+    <strong>Sh Brand © 2027</strong> — وجهتك الأولى لأرقى الإسدالات والأزياء النسائية في الإسكندرية (المقاسات فري سايز)<br>
     للطلبات والاستفسارات السريعة عبر واتساب: <strong>01091882088</strong>
   </footer>
 
@@ -906,9 +972,21 @@
             <input type="text" id="accName" placeholder="الاسم بالكامل">
           </div>
           <div class="form-group">
-            <label>رقم الموبايل</label>
-            <input type="tel" id="accPhone" placeholder="01xxxxxxxxx">
+            <label>رقم الموبايل (للتأكيد عبر واتساب)</label>
+            <input type="tel" id="accPhone" placeholder="01xxxxxxxxx" oninput="handlePhoneInput()">
           </div>
+
+          <div class="verify-box">
+            <div id="phoneVerifyStatus" class="verify-status pending">الرقم غير مؤكد بعد — اضغطي لإرسال كود التأكيد على واتساب</div>
+            <button type="button" class="btn-secondary-dark" onclick="sendWhatsAppVerificationCode()">
+              📲 إرسال كود التأكيد على واتساب
+            </button>
+            <div class="verify-row">
+              <input type="text" id="verifyCodeInput" placeholder="أدخلي كود التأكيد هنا" maxlength="6">
+              <button type="button" class="btn-gold" style="padding:10px 14px;" onclick="confirmWhatsAppCode()">تأكيد الرقم</button>
+            </div>
+          </div>
+
           <div class="form-group">
             <label>الحي / المنطقة في الإسكندرية</label>
             <input type="text" id="accArea" placeholder="مثال: سموحة / المنتزه">
@@ -939,54 +1017,10 @@
         id: 1,
         name: "إسدال حريمي ستان ملكي فاخر",
         category: "إسدالات ستان فاخر",
+        size: "فري سايز (Free Size)",
         price: 950,
         discount: 15,
-        desc: "ستان ناعم عالي الجودة بلمعة راقية وقصة واسعة مريحة للاستقبال والمناسبات.",
-        image: "./prod-1.jpg"
-      },
-      {
-        id: 2,
-        name: "إسدال حريمي ستان حريري انسيابي",
-        category: "إسدالات ستان فاخر",
-        price: 850,
-        discount: 10,
-        desc: "تصميم عصري خفيف وبارد على الجسم مع طرحة متصلة لسهولة الارتداء.",
-        image: "./prod-1.jpg"
-      },
-      {
-        id: 3,
-        name: "بنطلون كاروهات عصري (One Size)",
-        category: "بناطيل وكاجوال",
-        price: 380,
-        discount: 10,
-        desc: "قصة مريحة وعملية خامة ممتازة تناسب الخروجات اليومية بكل أناقة.",
-        image: "./prod-1.jpg"
-      },
-      {
-        id: 4,
-        name: "إسدال استقبال مطرز كولكشن 2027",
-        category: "إسدالات استقبال وخروج",
-        price: 1100,
-        discount: 15,
-        desc: "تطريز ذهبي هادئ على الأكمام والصدر لإطلالة ملكية في العزومات.",
-        image: "./prod-1.jpg"
-      },
-      {
-        id: 5,
-        name: "إسدال كريب ملكي أسود كلاسيك",
-        category: "إسدالات استقبال وخروج",
-        price: 780,
-        discount: 10,
-        desc: "قماش كريب لا يتجعد بسهولة مع تفصيل انسيابي يناسب جميع المقاسات.",
-        image: "./prod-1.jpg"
-      },
-      {
-        id: 6,
-        name: "طقم إسدال وطرحة ستان VIP",
-        category: "عروض 2027",
-        price: 1250,
-        discount: 20,
-        desc: "باكيدج الـ VIP المميز شامبين مع طرحة إضافية وتغليف هدايا فاخر.",
+        desc: "ستان ناعم عالي الجودة بلمعة راقية وقصة واسعة مريحة للاستقبال والمناسبات — المقاس فري سايز.",
         image: "./prod-1.jpg"
       }
     ];
@@ -994,8 +1028,86 @@
     let activeCategory = "الكل";
     let cart = JSON.parse(localStorage.getItem("sh_cart_2027")) || [];
     let wishlist = JSON.parse(localStorage.getItem("sh_wish_2027")) || [];
-    let userProfile = JSON.parse(localStorage.getItem("sh_user_2027")) || { name: "", phone: "", area: "المنتزه", address: "", points: 0 };
+    let userProfile = JSON.parse(localStorage.getItem("sh_user_2027")) || {
+      name: "",
+      phone: "",
+      verifiedPhone: "",
+      phoneVerified: false,
+      area: "المنتزه",
+      address: "",
+      points: 0
+    };
     let orderHistory = JSON.parse(localStorage.getItem("sh_orders_2027")) || [];
+    let pendingOtp = { code: "", phone: "" };
+
+    function normalizeEgyptianPhone(rawPhone) {
+      const digits = (rawPhone || "").replace(/\D/g, "");
+      if (digits.startsWith("20") && digits.length >= 12) return digits;
+      if (digits.startsWith("01") && digits.length === 11) return "2" + digits;
+      return digits;
+    }
+
+    function handlePhoneInput() {
+      const currentPhone = document.getElementById("accPhone").value.trim();
+      const isVerified = Boolean(userProfile.phoneVerified && currentPhone && currentPhone === userProfile.verifiedPhone);
+      updateVerifyStatusUI(isVerified, currentPhone);
+    }
+
+    function updateVerifyStatusUI(isVerified, phoneVal = "") {
+      const statusEl = document.getElementById("phoneVerifyStatus");
+      if (isVerified) {
+        statusEl.className = "verify-status ok";
+        statusEl.innerText = `✅ الرقم مؤكد عبر واتساب (${phoneVal})`;
+      } else {
+        statusEl.className = "verify-status pending";
+        statusEl.innerText = "الرقم غير مؤكد بعد — اضغطي لإرسال كود التأكيد على واتساب";
+      }
+    }
+
+    function sendWhatsAppVerificationCode() {
+      const rawPhone = document.getElementById("accPhone").value.trim();
+      const waPhone = normalizeEgyptianPhone(rawPhone);
+      if (!waPhone || waPhone.length < 11) {
+        alert("من فضلك اكتبي رقم موبايل صحيح أولاً لإرسال كود التأكيد على واتساب.");
+        return;
+      }
+
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      pendingOtp = { code, phone: rawPhone };
+
+      const msg = `كود تأكيد رقم الموبايل في متجر Sh Brand 2027 هو: *${code}*\nأدخلي هذا الكود داخل حسابك في المتجر لتأكيد رقمك.`;
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+      alert(`تم تجهيز كود التأكيد وإرسال رسالة واتساب للرقم ${rawPhone}. ارجعي للمتجر واكتبي الكود لتأكيد الرقم.`);
+    }
+
+    function confirmWhatsAppCode() {
+      const enteredCode = document.getElementById("verifyCodeInput").value.trim();
+      const currentPhone = document.getElementById("accPhone").value.trim();
+
+      if (!pendingOtp.code) {
+        alert("من فضلك اضغطي على زر (إرسال كود التأكيد على واتساب) أولاً.");
+        return;
+      }
+
+      if (currentPhone !== pendingOtp.phone) {
+        alert("رقم الموبايل اتغير بعد إرسال الكود؛ اضغطي إرسال كود التأكيد للرقم الجديد.");
+        return;
+      }
+
+      if (enteredCode !== pendingOtp.code) {
+        alert("كود التأكيد غير صحيح، راجعي الكود المرسل على واتساب وحاولي مرة أخرى.");
+        return;
+      }
+
+      userProfile.phone = currentPhone;
+      userProfile.verifiedPhone = currentPhone;
+      userProfile.phoneVerified = true;
+      localStorage.setItem("sh_user_2027", JSON.stringify(userProfile));
+      document.getElementById("custPhone").value = currentPhone;
+      updateVerifyStatusUI(true, currentPhone);
+      alert("تم تأكيد رقم الموبايل بنجاح ✅");
+    }
 
     function getFinalPrice(p) {
       return Math.round(p.price * (1 - p.discount / 100));
@@ -1013,7 +1125,7 @@
       const grid = document.getElementById("productsGrid");
       const filtered = products.filter(p => {
         const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || (p.size && p.size.toLowerCase().includes(query));
         return matchCat && matchSearch;
       });
 
@@ -1032,6 +1144,7 @@
             <div class="product-body">
               <span class="product-cat">${p.category}</span>
               <h4 class="product-title">${p.name}</h4>
+              <span class="size-pill">المقاس: ${p.size || "فري سايز"}</span>
               <p class="product-desc">${p.desc}</p>
               <div class="price-row">
                 <span class="price-final">${finalPrice} ج.م</span>
@@ -1086,6 +1199,7 @@
 
       list.innerHTML = cart.map(item => {
         const p = products.find(prod => prod.id === item.id);
+        if (!p) return "";
         const unitPrice = getFinalPrice(p);
         subTotal += unitPrice * item.qty;
         return `
@@ -1093,6 +1207,7 @@
             <img src="${p.image}" alt="${p.name}">
             <div class="cart-item-info">
               <h5>${p.name}</h5>
+              <div style="font-size:0.78rem; color:var(--primary); font-weight:700;">المقاس: ${p.size || "فري سايز"}</div>
               <div style="font-size:0.85rem; color:var(--accent); font-weight:700;">${unitPrice} ج.م</div>
               <div class="qty-controls">
                 <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
@@ -1133,16 +1248,16 @@
       let subTotal = 0;
       const itemsText = cart.map(item => {
         const p = products.find(prod => prod.id === item.id);
+        if (!p) return "";
         const price = getFinalPrice(p);
         subTotal += price * item.qty;
-        return `• ${p.name} (الكمية: ${item.qty}) = ${price * item.qty} ج.م`;
-      }).join("\n");
+        return `• ${p.name} — المقاس: ${p.size || "فري سايز"} (الكمية: ${item.qty}) = ${price * item.qty} ج.م`;
+      }).filter(Boolean).join("\n");
 
       const shipping = subTotal > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
       const finalTotal = subTotal + shipping;
       const orderId = "SH-" + Math.floor(1000 + Math.random() * 9000);
 
-      // Save order & loyalty points to account
       orderHistory.unshift({
         id: orderId,
         date: new Date().toLocaleDateString("ar-EG"),
@@ -1188,8 +1303,12 @@ ${itemsText}
     }
 
     function saveProfile() {
+      const nextPhone = document.getElementById("accPhone").value.trim();
       userProfile.name = document.getElementById("accName").value.trim();
-      userProfile.phone = document.getElementById("accPhone").value.trim();
+      userProfile.phone = nextPhone;
+      if (nextPhone !== userProfile.verifiedPhone) {
+        userProfile.phoneVerified = false;
+      }
       userProfile.area = document.getElementById("accArea").value.trim();
       userProfile.address = document.getElementById("accAddress").value.trim();
       localStorage.setItem("sh_user_2027", JSON.stringify(userProfile));
@@ -1211,6 +1330,9 @@ ${itemsText}
       if (userProfile.phone) document.getElementById("custPhone").value = userProfile.phone;
       if (userProfile.address) document.getElementById("custAddress").value = userProfile.address;
       document.getElementById("vipPoints").innerText = userProfile.points || 0;
+
+      const isVerified = Boolean(userProfile.phoneVerified && userProfile.phone && userProfile.phone === userProfile.verifiedPhone);
+      updateVerifyStatusUI(isVerified, userProfile.phone);
     }
 
     function switchAccTab(tab, btn) {
@@ -1254,6 +1376,7 @@ ${itemsText}
           <div class="order-card" style="display:flex; justify-content:space-between; align-items:center;">
             <div>
               <strong>${p.name}</strong>
+              <div style="font-size:0.78rem; color:var(--primary); font-weight:700;">المقاس: ${p.size || "فري سايز"}</div>
               <div style="color:var(--accent); font-weight:700;">${getFinalPrice(p)} ج.م</div>
             </div>
             <button class="btn-gold" style="padding:6px 12px; font-size:0.8rem;" onclick="addToCart(${p.id})">أضيفي للسلة</button>
