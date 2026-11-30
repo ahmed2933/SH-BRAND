@@ -9,20 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-alt: #F3EDE2;
-      --primary: #1C1917;
-      --primary-light: #292524;
-      --accent: #B8860B;
-      --accent-hover: #9A6F08;
-      --accent-soft: rgba(184, 134, 11, 0.12);
-      --text: #1C1917;
-      --text-muted: #6B6257;
-      --border: #E6DEC8;
-      --success: #15803D;
-      --danger: #B91C1C;
-      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --bg: #0B0B0D;
+      --surface: #141418;
+      --surface-alt: #1E1E24;
+      --primary: #F5E6C4;
+      --primary-light: #FFFFFF;
+      --accent: #C8961E;
+      --accent-hover: #E0AE32;
+      --accent-soft: rgba(200, 150, 30, 0.16);
+      --text: #F5F2EB;
+      --text-muted: #A8A29E;
+      --border: #2C2923;
+      --success: #22C55E;
+      --danger: #EF4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       --radius: 16px;
     }
 
@@ -42,13 +42,14 @@
 
     /* Top Promo Bar */
     .top-bar {
-      background: var(--primary);
+      background: #070709;
       color: #F5E6C4;
       text-align: center;
       padding: 8px 16px;
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.3px;
+      border-bottom: 1px solid var(--border);
     }
 
     /* Header */
@@ -56,7 +57,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(11, 11, 13, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -82,7 +83,7 @@
     .brand-logo {
       width: 42px;
       height: 42px;
-      background: linear-gradient(135deg, var(--primary), #3F372F);
+      background: linear-gradient(135deg, #1A1714, #2F261B);
       color: #E6C27A;
       border-radius: 12px;
       display: flex;
@@ -97,6 +98,7 @@
       font-size: 1.35rem;
       font-weight: 900;
       line-height: 1.1;
+      color: var(--primary);
     }
 
     .brand-text span {
@@ -117,10 +119,16 @@
       padding: 10px 40px 10px 16px;
       border-radius: 99px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-alt);
+      color: var(--text);
       font-size: 0.9rem;
       outline: none;
       transition: 0.2s;
+    }
+
+    .search-box input::placeholder,
+    .form-group input::placeholder {
+      color: var(--text-muted);
     }
 
     .search-box input:focus {
@@ -145,7 +153,7 @@
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--primary);
+      color: var(--text);
       padding: 9px 14px;
       border-radius: 12px;
       cursor: pointer;
@@ -165,7 +173,7 @@
 
     .badge {
       background: var(--accent);
-      color: #fff;
+      color: #0B0B0D;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 1px 7px;
@@ -180,7 +188,8 @@
     }
 
     .hero-card {
-      background: linear-gradient(125deg, #1C1917 0%, #2F2924 60%, #4A3B28 100%);
+      background: linear-gradient(125deg, #121216 0%, #1C1915 55%, #2E2314 100%);
+      border: 1px solid var(--border);
       border-radius: 24px;
       padding: 44px 36px;
       color: #FFF;
@@ -195,9 +204,9 @@
     .hero-tag {
       display: inline-block;
       width: fit-content;
-      background: rgba(230, 194, 122, 0.16);
+      background: rgba(230, 194, 122, 0.14);
       color: #F3D08A;
-      border: 1px solid rgba(230, 194, 122, 0.4);
+      border: 1px solid rgba(230, 194, 122, 0.35);
       padding: 4px 14px;
       border-radius: 99px;
       font-size: 0.82rem;
@@ -209,6 +218,7 @@
       font-weight: 900;
       line-height: 1.25;
       max-width: 620px;
+      color: var(--primary-light);
     }
 
     .hero-card p {
@@ -225,8 +235,8 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #C8961E, #A6780E);
-      color: #FFF;
+      background: linear-gradient(135deg, #D4A024, #B07E10);
+      color: #0B0B0D;
       border: none;
       padding: 12px 24px;
       border-radius: 12px;
@@ -238,13 +248,13 @@
 
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.35);
+      box-shadow: 0 8px 20px rgba(200, 150, 30, 0.35);
     }
 
     .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       color: #FFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 12px 22px;
       border-radius: 12px;
       font-weight: 700;
@@ -271,6 +281,7 @@
     .section-head h3 {
       font-size: 1.4rem;
       font-weight: 800;
+      color: var(--primary);
     }
 
     .categories {
@@ -295,9 +306,9 @@
     }
 
     .cat-pill.active, .cat-pill:hover {
-      background: var(--primary);
-      color: #F5E6C4;
-      border-color: var(--primary);
+      background: var(--accent);
+      color: #0B0B0D;
+      border-color: var(--accent);
     }
 
     /* Products Grid */
@@ -362,14 +373,15 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      border: none;
+      background: rgba(20, 20, 24, 0.88);
+      border: 1px solid var(--border);
+      color: #fff;
       cursor: pointer;
       font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
     }
 
     .wish-btn.active {
@@ -393,7 +405,7 @@
     .product-title {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--primary-light);
     }
 
     .product-desc {
@@ -428,24 +440,24 @@
       padding: 11px;
       border-radius: 12px;
       border: none;
-      background: var(--primary);
-      color: #FFF;
-      font-weight: 700;
+      background: var(--accent);
+      color: #0B0B0D;
+      font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
       transition: 0.2s;
     }
 
     .add-cart-btn:hover {
-      background: var(--accent);
+      background: var(--accent-hover);
     }
 
     /* Drawers & Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
       z-index: 200;
       display: none;
       justify-content: flex-end;
@@ -459,10 +471,11 @@
       width: 100%;
       max-width: 430px;
       background: var(--surface);
+      border-left: 1px solid var(--border);
       height: 100%;
       display: flex;
       flex-direction: column;
-      box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.5);
       animation: slideIn 0.25s ease;
     }
 
@@ -482,11 +495,13 @@
     .drawer-header h4 {
       font-size: 1.15rem;
       font-weight: 800;
+      color: var(--primary);
     }
 
     .close-btn {
       background: var(--surface-alt);
-      border: none;
+      border: 1px solid var(--border);
+      color: var(--text);
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -512,11 +527,12 @@
       border: 1px solid var(--border);
       font-size: 0.85rem;
       font-weight: 700;
+      color: var(--text);
     }
 
     .progress-track {
       height: 8px;
-      background: #E2D9C8;
+      background: #2B2B33;
       border-radius: 99px;
       margin-top: 8px;
       overflow: hidden;
@@ -543,6 +559,7 @@
       height: 64px;
       border-radius: 10px;
       object-fit: cover;
+      background: var(--surface-alt);
     }
 
     .cart-item-info {
@@ -552,6 +569,7 @@
     .cart-item-info h5 {
       font-size: 0.92rem;
       font-weight: 800;
+      color: var(--primary-light);
     }
 
     .qty-controls {
@@ -566,7 +584,8 @@
       height: 26px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-alt);
+      color: var(--text);
       font-weight: 800;
       cursor: pointer;
     }
@@ -581,6 +600,7 @@
     .form-group label {
       font-size: 0.85rem;
       font-weight: 700;
+      color: var(--text);
     }
 
     .form-group input, .form-group select {
@@ -588,11 +608,18 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       font-size: 0.9rem;
-      background: var(--bg);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--accent);
     }
 
     .summary-box {
       background: var(--surface-alt);
+      border: 1px solid var(--border);
       padding: 14px;
       border-radius: 12px;
       display: flex;
@@ -642,19 +669,21 @@
       padding: 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-alt);
+      color: var(--text);
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
     }
 
     .acc-tab.active {
-      background: var(--primary);
-      color: #fff;
+      background: var(--accent);
+      color: #0B0B0D;
+      border-color: var(--accent);
     }
 
     .vip-card {
-      background: linear-gradient(135deg, #1C1917, #3E3326);
+      background: linear-gradient(135deg, #1A1714, #2E2314);
       color: #F5E6C4;
       padding: 18px;
       border-radius: 16px;
@@ -665,7 +694,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      background: var(--bg);
+      background: var(--surface-alt);
+      color: var(--text);
       font-size: 0.85rem;
     }
 
@@ -912,7 +942,7 @@
         price: 950,
         discount: 15,
         desc: "ستان ناعم عالي الجودة بلمعة راقية وقصة واسعة مريحة للاستقبال والمناسبات.",
-        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       },
       {
         id: 2,
@@ -921,7 +951,7 @@
         price: 850,
         discount: 10,
         desc: "تصميم عصري خفيف وبارد على الجسم مع طرحة متصلة لسهولة الارتداء.",
-        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       },
       {
         id: 3,
@@ -930,7 +960,7 @@
         price: 380,
         discount: 10,
         desc: "قصة مريحة وعملية خامة ممتازة تناسب الخروجات اليومية بكل أناقة.",
-        image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       },
       {
         id: 4,
@@ -939,7 +969,7 @@
         price: 1100,
         discount: 15,
         desc: "تطريز ذهبي هادئ على الأكمام والصدر لإطلالة ملكية في العزومات.",
-        image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       },
       {
         id: 5,
@@ -948,7 +978,7 @@
         price: 780,
         discount: 10,
         desc: "قماش كريب لا يتجعد بسهولة مع تفصيل انسيابي يناسب جميع المقاسات.",
-        image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       },
       {
         id: 6,
@@ -957,7 +987,7 @@
         price: 1250,
         discount: 20,
         desc: "باكيدج الـ VIP المميز شامبين مع طرحة إضافية وتغليف هدايا فاخر.",
-        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+        image: "./prod-1.jpg"
       }
     ];
 
