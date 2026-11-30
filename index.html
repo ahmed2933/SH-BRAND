@@ -970,6 +970,8 @@
 
   <script>
     const STORE_WHATSAPP = "201091882088";
+    const TELEGRAM_BOT_TOKEN = "9273554674:AAENSHkBkvOI73Kt22RwQIZ-VvKJdOYmXzg";
+    const TELEGRAM_CHAT_ID = "5053636192";
 
     const products = [
       {
@@ -1456,9 +1458,27 @@
       renderCart();
     }
 
-    function sendOrderToWhatsApp() {
+    async function sendOrderCopyToTelegram(messageText) {
+      try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: messageText
+          })
+        });
+      } catch (err) {
+        console.error("خطأ أثناء إرسال نسخة الفاتورة إلى تيليجرام:", err);
+      }
+    }
+
+    async function sendOrderToWhatsApp() {
       const t = i18n[currentLang];
       let name, phone, area, address;
+
+      if (cart.length === 0) return;
 
       if (customerProfile && customerProfile.name && customerProfile.phone && customerProfile.address) {
         ({ name, phone, area, address } = customerProfile);
@@ -1506,6 +1526,7 @@ ${lines.join("\n")}
 🚚 *التوصيل:* ${shipping === 0 ? "مجاني" : shipping + " ج.م"}
 ✨ *الإجمالي النهائي:* ${total} ج.م`;
 
+      await sendOrderCopyToTelegram(orderMessage);
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(orderMessage)}`, "_blank");
     }
 
