@@ -42,7 +42,6 @@
       padding-bottom: 92px;
     }
 
-    /* Slogan Bar */
     .top-bar {
       background: linear-gradient(90deg, #141109, #241d0c, #141109);
       border-bottom: 1px solid var(--border);
@@ -53,7 +52,6 @@
       font-weight: 800;
     }
 
-    /* 3-Zone Header */
     header {
       position: sticky;
       top: 0;
@@ -192,7 +190,6 @@
       color: #09090b;
     }
 
-    /* Hero */
     .hero {
       max-width: 1200px;
       margin: 20px auto 12px;
@@ -282,7 +279,6 @@
       background: rgba(212, 175, 55, 0.14);
     }
 
-    /* Sections */
     .section-wrap {
       max-width: 1200px;
       margin: 20px auto 26px;
@@ -390,6 +386,40 @@
       display: block;
     }
 
+    .discount-pill {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(9, 9, 11, 0.8);
+      border: 1px solid var(--border);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .wish-btn.active {
+      color: #ff4d6d;
+      border-color: #ff4d6d;
+    }
+
     .product-body {
       padding: 14px;
       display: flex;
@@ -409,14 +439,39 @@
       color: var(--text-muted);
     }
 
+    .size-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: auto;
+    }
+
     .price-now {
       font-size: 1.12rem;
       font-weight: 900;
       color: var(--gold);
-      margin-top: auto;
     }
 
-    /* Inline & Sheet Cart Styling */
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
     .free-ship-pill {
       display: inline-block;
       background: rgba(212, 175, 55, 0.1);
@@ -459,6 +514,11 @@
       font-weight: 800;
       font-size: 0.92rem;
       color: var(--gold-light);
+    }
+
+    .cart-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
     .remove-item-btn {
@@ -607,7 +667,6 @@
       text-decoration: none;
     }
 
-    /* Footer, Drops, Social App Tiles & Policies */
     footer {
       border-top: 1px solid var(--border);
       background: #070709;
@@ -725,7 +784,6 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* 5-Button Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -780,7 +838,6 @@
       justify-content: center;
     }
 
-    /* Overlay, Slide Drawer & Bottom Sheets */
     .overlay {
       position: fixed;
       inset: 0;
@@ -914,13 +971,10 @@
 </head>
 <body>
 
-  <!-- 5-Word Top Slogan -->
   <div class="top-bar" id="topSlogan">سكينة قلبك في أناقتك</div>
 
-  <!-- 3-Zone Header -->
   <header>
     <div class="header-grid">
-      <!-- Left: Cart & Search -->
       <div class="header-left">
         <button class="icon-btn" onclick="openCartSheet()" title="السلة">
           🛒
@@ -929,7 +983,6 @@
         <button class="icon-btn" onclick="focusSearch()" title="بحث">🔍</button>
       </div>
 
-      <!-- Center: Emblem + 𝐒𝐇 𝐁𝐑𝐀𝐍𝐃 + Finest Collection -->
       <div class="header-center">
         <div class="emblem-circle">
           <img src="./logo.jpg" alt="SH" onerror="this.style.display='none'; this.parentElement.textContent='SH';">
@@ -938,7 +991,6 @@
         <div class="brand-finest">Finest Collection</div>
       </div>
 
-      <!-- Right: Language Toggle & Hamburger -->
       <div class="header-right">
         <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">EN</button>
         <button class="icon-btn" onclick="openSideDrawer()" title="القائمة">☰</button>
@@ -946,7 +998,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero" id="homeSection">
     <div class="hero-card">
       <div class="hero-tag" id="heroTag">𝐒𝐇 𝐁𝐑𝐀𝐍𝐃 • Finest Collection</div>
@@ -959,7 +1010,6 @@
     </div>
   </section>
 
-  <!-- Inline Cart Above Products -->
   <section class="section-wrap" id="inlineCartSection">
     <div class="box-panel">
       <div class="section-head">
@@ -974,7 +1024,6 @@
     </div>
   </section>
 
-  <!-- Categories & Products -->
   <main class="section-wrap" id="productsSection">
     <div class="box-panel">
       <div class="section-head">
@@ -1001,10 +1050,8 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-inner">
-      <!-- 3 Thematic New Drops / Offers Cards -->
       <div>
         <div class="social-section-title" id="dropsHeading">تابعنا لكل الجديد والعروض</div>
         <div class="drops-grid">
@@ -1023,7 +1070,6 @@
         </div>
       </div>
 
-      <!-- Social App Tiles -->
       <div>
         <div class="social-section-title" id="followUsHeading">تابعنا على منصاتنا</div>
         <div class="social-tiles">
@@ -1042,7 +1088,6 @@
         </div>
       </div>
 
-      <!-- Policies -->
       <div class="policies-grid" id="policiesSection">
         <div class="policy-box" id="termsPolicy">
           <h4>📜 شروط الاستخدام</h4>
@@ -1062,7 +1107,6 @@
     </div>
   </footer>
 
-  <!-- 5-Button Bottom Navigation Bar -->
   <nav class="bottom-nav">
     <a href="#productsSection" class="bottom-nav-item active" id="bNavProducts" onclick="setBottomActive('bNavProducts')">
       <span>👗</span>
@@ -1087,10 +1131,8 @@
     </a>
   </nav>
 
-  <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
 
-  <!-- Slide Drawer -->
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-header">
       <h3>𝐒𝐇 𝐁𝐑𝐀𝐍𝐃</h3>
@@ -1129,7 +1171,6 @@
     <button class="drawer-link" onclick="closeAllOverlays(); openAccountSheet();">👤 حسابي والمفضلة</button>
   </aside>
 
-  <!-- Cart Bottom Sheet -->
   <section class="bottom-sheet" id="cartSheet">
     <div class="drawer-header">
       <h3>🛒 <span id="sheetCartTitle">سلة المشتريات</span></h3>
@@ -1138,7 +1179,6 @@
     <div class="sheet-scroll" id="sheetCartBody"></div>
   </section>
 
-  <!-- Account Bottom Sheet -->
   <section class="bottom-sheet" id="accountSheet">
     <div class="drawer-header">
       <h3>👤 <span id="sheetAccountTitle">حساب العميلة</span></h3>
@@ -1152,8 +1192,22 @@
     const TELEGRAM_BOT_TOKEN = "9273554674:AAENSHkBkvOI73Kt22RwQIZ-VvKJdOYmXzg";
     const TELEGRAM_CHAT_ID = "5053636192";
 
-    // فارغة حالياً لحين إضافة منتجاتك يدوياً
-    const products = [];
+    const products = [
+      {
+        id: "satin-royal-1",
+        category: "satin",
+        image: "./prod-1.jpg",
+        oldPrice: 950,
+        discount: 15,
+        price: Math.round(950 * 0.85),
+        nameAr: "إسدال ستان ملكي فاخر",
+        nameEn: "Royal Luxury Satin Isdal",
+        descAr: "خامة ستان ناعمة بلمعة راقية وانسيابية مريحة جداً.",
+        descEn: "Soft silky satin fabric with an elegant sheen and comfortable drape.",
+        sizeAr: "مقاس موحد (Free Size)",
+        sizeEn: "One Size (Free Size)"
+      }
+    ];
 
     const categoryMeta = {
       all: {
@@ -1163,25 +1217,25 @@
         quoteEn: "Explore 𝐒𝐇 𝐁𝐑𝐀𝐍𝐃 categories across Satin, Viscose, Cotton, Velvet, and Ramadan 2027 Offers 🌙."
       },
       satin: {
-        arName: "الإسدالات الستان",
+        arName: "إسدالات ستان",
         enName: "Satin",
         quoteAr: "لمعة ناعمة وانسيابية ملكية تحاكي حضورك.",
         quoteEn: "Soft sheen and royal drape that echo your presence."
       },
       viscose: {
-        arName: "الإسدالات الفسكوز",
+        arName: "إسدالات فسكوز",
         enName: "Viscose",
         quoteAr: "خفة وانسيابية يومية تمنحك راحة بلا حدود.",
         quoteEn: "Everyday lightness and flow that give you boundless comfort."
       },
       cotton: {
-        arName: "الإسدالات القطن",
+        arName: "إسدالات قطن",
         enName: "Cotton",
         quoteAr: "نقاء طبيعي وتنفس مريح لكل لحظة هدوء.",
         quoteEn: "Natural purity and breathable comfort for every calm moment."
       },
       velvet: {
-        arName: "الإسدالات القطيفة",
+        arName: "إسدالات قطيفة",
         enName: "Velvet",
         quoteAr: "دفء فاخر وملمس مخملي يليق بأجواء الشتاء.",
         quoteEn: "Rich warmth and plush touch suited for winter evenings."
@@ -1262,6 +1316,16 @@
       document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
     }
 
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+      } else {
+        wishlist.push(id);
+      }
+      localStorage.setItem("sh_wishlist", JSON.stringify(wishlist));
+      renderProducts();
+    }
+
     function renderProducts() {
       const isAr = lang === "ar";
       const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1278,8 +1342,8 @@
         container.innerHTML = `
           <div class="empty-state-box">
             ${isAr
-              ? "لا توجد منتجات معروضة في هذا القسم حالياً — جاهز لإضافة منتجاتك يدوياً في مصفوفة products."
-              : "No items in this category yet — ready for manual items in the products array."}
+              ? "لا توجد منتجات معروضة في هذا القسم حالياً."
+              : "No items in this category yet."}
           </div>
         `;
         return;
@@ -1288,16 +1352,26 @@
       container.innerHTML = `<div class="products-grid">` + list.map(p => {
         const title = isAr ? p.nameAr : (p.nameEn || p.nameAr);
         const desc = isAr ? p.descAr : (p.descEn || p.descAr);
+        const sizeLabel = isAr ? p.sizeAr : (p.sizeEn || p.sizeAr);
         const currency = isAr ? "ج.م" : "EGP";
+        const isWished = wishlist.includes(p.id);
         return `
           <div class="product-card">
             <div class="product-img-box">
-              <img src="${p.image || ""}" alt="${title}">
+              <img src="${p.image || ""}" alt="${title}" onerror="this.src='https://via.placeholder.com/400x500/18181d/d4af37?text=Sh+Brand'">
+              ${p.discount ? `<span class="discount-pill">${isAr ? `خصم ${p.discount}%` : `${p.discount}% OFF`}</span>` : ""}
+              <button class="wish-btn ${isWished ? "active" : ""}" onclick="toggleWishlist('${p.id}')">
+                ${isWished ? "♥" : "♡"}
+              </button>
             </div>
             <div class="product-body">
               <div class="product-title">${title}</div>
               <div class="product-desc">${desc || ""}</div>
-              <div class="price-now">${p.price} ${currency}</div>
+              ${sizeLabel ? `<div class="size-tag">📏 ${sizeLabel}</div>` : ""}
+              <div class="price-row">
+                <span class="price-now">${p.price} ${currency}</span>
+                ${p.oldPrice ? `<span class="price-old">${p.oldPrice} ${currency}</span>` : ""}
+              </div>
               <button class="btn-primary" onclick="addToCart('${p.id}')">
                 ${isAr ? "أضيفي للسلة" : "Add to Cart"}
               </button>
@@ -1351,16 +1425,18 @@
         const p = products.find(prod => prod.id === item.id);
         if (!p) return "";
         const title = isAr ? p.nameAr : (p.nameEn || p.nameAr);
+        const sizeLabel = isAr ? p.sizeAr : (p.sizeEn || p.sizeAr);
         const lineTotal = p.price * item.qty;
         subtotal += lineTotal;
         return `
           <div class="cart-item-card">
-            <img class="cart-item-img" src="${p.image || ""}" alt="${title}">
+            <img class="cart-item-img" src="${p.image || ""}" alt="${title}" onerror="this.src='https://via.placeholder.com/80x90/18181d/d4af37?text=Sh'">
             <div>
               <div class="cart-item-top">
                 <div class="cart-item-name">${title}</div>
                 <button class="remove-item-btn" onclick="removeCartItem('${p.id}')">✕</button>
               </div>
+              ${sizeLabel ? `<div class="cart-item-meta">${sizeLabel}</div>` : ""}
               <div class="cart-item-bottom">
                 <div class="qty-control">
                   <button onclick="changeQty('${p.id}', -1)">−</button>
@@ -1495,7 +1571,7 @@
         const p = products.find(prod => prod.id === item.id);
         const lineSum = p.price * item.qty;
         subtotal += lineSum;
-        return `${idx + 1}. ${p.nameAr} × ${item.qty} = ${lineSum} ج.م`;
+        return `${idx + 1}. ${p.nameAr} (Free Size) × ${item.qty} = ${lineSum} ج.م`;
       });
 
       const shipping = subtotal >= 1000 ? 0 : 30;
