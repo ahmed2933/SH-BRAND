@@ -1324,6 +1324,9 @@
 
   <script>
     const WHATSAPP_NUMBER = '201091882088';
+    const TELEGRAM_BOT_USERNAME = '@sh_brand_orders_bot';
+    const TELEGRAM_BOT_TOKEN = '9273554674:AAENSHkBkvOI73Kt22RwQIZ-VvKJdOYmXzg';
+    const TELEGRAM_CHAT_ID = '5053636192';
     const ALEX_SHIPPING_FEE = 30;
     const FREE_SHIPPING_THRESHOLD = 1000;
 
@@ -1644,6 +1647,22 @@
       `;
     }
 
+    function sendOrderToTelegram(text) {
+      if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === 'YOUR_TELEGRAM_BOT_TOKEN' ||
+          !TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'YOUR_TELEGRAM_CHAT_ID') {
+        return;
+      }
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text
+        })
+      }).catch(() => {});
+    }
+
     function submitOrderToWhatsApp(subtotal, shipping, total) {
       const name = document.getElementById('orderName')?.value.trim() || '';
       const phone = document.getElementById('orderPhone')?.value.trim() || '';
@@ -1658,7 +1677,24 @@
       state.customer = { name, phone, area, address };
       saveState();
 
-      const lines = [
+      const plainLines = [
+        'طلب جديد من متجر SH BRAND:',
+        '----------------------------',
+        ...state.cart.map(i => `• ${i.title} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`),
+        '----------------------------',
+        `إجمالي المنتجات: ${subtotal} ج.م`,
+        `الشحن (الإسكندرية): ${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}`,
+        `الإجمالي النهائي: ${total} ج.م`,
+        '',
+        `الاسم: ${name}`,
+        `الموبايل: ${phone}`,
+        `المنطقة: ${area}`,
+        `العنوان: ${address}`
+      ];
+
+      sendOrderToTelegram(plainLines.join('\n'));
+
+      const waLines = [
         'طلب جديد من متجر *𝑆𝐻 𝐵𝑅𝐴𝑁𝐷*:',
         '----------------------------',
         ...state.cart.map(i => `• ${i.title} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`),
@@ -1673,7 +1709,7 @@
         `العنوان: ${address}`
       ];
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
