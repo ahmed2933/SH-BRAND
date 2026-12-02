@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐒𝐇 𝐁𝐑𝐀𝐍𝐃 | سكينة قلبك في أناقتك</title>
+  <title>𝑆𝐻 𝐵𝑅𝐴𝑁𝐷 | سكينة قلبك في أناقتك</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -89,6 +89,13 @@
       gap: 3px;
     }
 
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
     .header-right {
       display: flex;
       align-items: center;
@@ -137,21 +144,20 @@
     }
 
     .emblem-circle {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1.5px solid var(--gold-soft);
-      background-color: #f3e5dc;
+      background: linear-gradient(145deg, #fffdfb, #f2e3d8);
       color: var(--accent-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Playfair Display', serif;
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: -1px;
-      box-shadow: 0 0 14px rgba(197, 155, 95, 0.25);
+      box-shadow: 0 4px 12px rgba(166, 99, 118, 0.14), 0 0 0 3px rgba(197, 155, 95, 0.12);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .emblem-circle img {
@@ -162,18 +168,24 @@
     }
 
     .brand-main-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.15rem, 3.2vw, 1.5rem);
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
       font-weight: 800;
-      color: var(--accent-dark);
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       line-height: 1.15;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 60%, var(--gold-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-finest {
-      font-size: 0.72rem;
-      color: var(--gold-soft);
-      letter-spacing: 0.8px;
+      font-size: 0.7rem;
+      color: var(--accent-dark);
+      background: rgba(197, 155, 95, 0.14);
+      border: 1px solid rgba(197, 155, 95, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
       font-weight: 700;
     }
 
@@ -1073,10 +1085,12 @@
       </div>
 
       <div class="header-center">
-        <div class="emblem-circle">
-          <img src="./logo.jpg" alt="SH" onerror="this.style.display='none'; this.parentElement.textContent='SH';">
+        <div class="logo-lockup">
+          <div class="emblem-circle">
+            <img src="./logo.jpg" alt="𝑆𝐻 𝐵𝑅𝐴𝑁𝐷" onerror="this.style.display='none'; this.parentElement.textContent='𝑆𝐻';">
+          </div>
+          <div class="brand-main-title">𝑆𝐻 𝐵𝑅𝐴𝑁𝐷</div>
         </div>
-        <div class="brand-main-title">𝐒𝐇 𝐁𝐑𝐀𝐍𝐃</div>
         <div class="brand-finest">Finest Collection</div>
       </div>
 
@@ -1089,7 +1103,7 @@
 
   <section class="hero" id="homeSection">
     <div class="hero-card">
-      <div class="hero-tag" id="heroTag">𝐒𝐇 𝐁𝐑𝐀𝐍𝐃 • Finest Collection</div>
+      <div class="hero-tag" id="heroTag">𝑆𝐻 𝐵𝑅𝐴𝑁𝐷 • Finest Collection</div>
       <h1 id="heroTitle">سكينة قلبك في أناقتك</h1>
       <p id="heroDesc">إسدالات وإطلالات مختارة بعناية بخامات راقية وتفاصيل تمنحك راحة وحضوراً هادئاً.</p>
       <div class="hero-actions">
@@ -1208,550 +1222,542 @@
   </footer>
 
   <!-- شريط التنقل السفلي -->
-  <nav class="bottom-nav">
-    <a href="#productsSection" class="bottom-nav-item active" id="bNavProducts" onclick="setBottomActive('bNavProducts')">
-      <span>👗</span>
-      <span id="bLblProducts">المنتجات</span>
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <a class="bottom-nav-item active" href="#homeSection" id="navHome">
+      <span>🏠</span>
+      <span id="navHomeLabel">الرئيسية</span>
     </a>
-    <button class="bottom-nav-item" id="bNavFav" onclick="setBottomActive('bNavFav'); openAccountSheet()">
-      <span>❤️</span>
-      <span id="bLblFav">المفضلة</span>
-      <span class="bottom-badge" id="bottomFavBadge">0</span>
-    </button>
-    <button class="bottom-nav-item" id="bNavCart" onclick="setBottomActive('bNavCart'); openCartSheet()">
+    <a class="bottom-nav-item" href="#productsSection" id="navCats">
+      <span>👗</span>
+      <span id="navCatsLabel">الأقسام</span>
+    </a>
+    <button class="bottom-nav-item" type="button" onclick="openCartSheet()" id="navCart">
       <span>🛒</span>
-      <span id="bLblCart">السلة</span>
+      <span id="navCartLabel">السلة</span>
       <span class="bottom-badge" id="bottomCartBadge">0</span>
     </button>
-    <button class="bottom-nav-item" id="bNavAccount" onclick="setBottomActive('bNavAccount'); openAccountSheet()">
+    <button class="bottom-nav-item" type="button" onclick="openAccountSheet()" id="navAccount">
       <span>👤</span>
-      <span id="bLblAccount">حسابي</span>
+      <span id="navAccountLabel">حسابي</span>
     </button>
-    <button class="bottom-nav-item" id="bNavMenu" onclick="setBottomActive('bNavMenu'); openSideDrawer()">
-      <span>☰</span>
-      <span id="bLblMenu">الأقسام</span>
-    </button>
+    <a class="bottom-nav-item" href="#policiesSection" id="navPolicies">
+      <span>📜</span>
+      <span id="navPoliciesLabel">السياسات</span>
+    </a>
   </nav>
 
-  <!-- خلفية معتمة للنوافذ -->
-  <div class="overlay" id="globalOverlay" onclick="closeAllModals()"></div>
+  <!-- طبقة التعتيم الخلفية -->
+  <div class="overlay" id="overlayBackdrop" onclick="closeAllOverlays()"></div>
 
   <!-- القائمة الجانبية -->
-  <aside class="side-drawer" id="sideDrawer">
-    <div class="drawer-header">
-      <h3 id="drawerTitle">القائمة والأقسام</h3>
-      <button class="close-btn" onclick="closeAllModals()">✕</button>
+  <aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية">
+    <div class="drawer-header" style="padding: 0 0 12px; border-radius: 0; background: transparent;">
+      <h3 id="drawerTitle">القائمة</h3>
+      <button class="close-btn" type="button" onclick="closeAllOverlays()">✕</button>
     </div>
 
-    <a href="#homeSection" class="drawer-link" onclick="closeAllModals()">
-      <span>🏠 الرئيسية</span>
+    <a class="drawer-link" href="#homeSection" onclick="closeAllOverlays()">
+      <span id="drawerHomeText">الرئيسية</span>
       <span>←</span>
     </a>
 
     <div class="drawer-cat-list">
-      <button class="drawer-cat-item" onclick="selectCategory('all'); closeAllModals(); scrollToProducts();">
-        <strong>كل المنتجات</strong>
-        <span>تصفحي جميع الإسدالات والعروض</span>
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('all')">
+        <strong>كل الأقسام</strong>
+        <span>عرض جميع الإسدالات والمجموعات</span>
       </button>
-      <button class="drawer-cat-item" onclick="selectCategory('satin'); closeAllModals(); scrollToProducts();">
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('satin')">
         <strong>إسدالات ستان</strong>
-        <span>لمسة ناعمة وانسيابية فاخرة</span>
+        <span>انسيابية ولمعة ناعمة للإطلالات الهادئة</span>
       </button>
-      <button class="drawer-cat-item" onclick="selectCategory('viscose'); closeAllModals(); scrollToProducts();">
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('viscose')">
         <strong>إسدالات فسكوز</strong>
-        <span>خامة باردة ومريحة للاستخدام اليومي</span>
+        <span>خفة وملمس مريح للاستخدام اليومي</span>
       </button>
-      <button class="drawer-cat-item" onclick="selectCategory('cotton'); closeAllModals(); scrollToProducts();">
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('cotton')">
         <strong>إسدالات قطن</strong>
-        <span>نعومة طبيعية وتهوية مثالية</span>
+        <span>عملية وتهوية مريحة طوال اليوم</span>
       </button>
-      <button class="drawer-cat-item" onclick="selectCategory('velvet'); closeAllModals(); scrollToProducts();">
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('velvet')">
         <strong>إسدالات قطيفة</strong>
-        <span>دفء وأناقة راقية للأجواء الشتوية</span>
+        <span>دفء وفخامة للأجواء الشتوية</span>
       </button>
-      <button class="drawer-cat-item" onclick="selectCategory('ramadan2027'); closeAllModals(); scrollToProducts();">
+      <button class="drawer-cat-item" type="button" onclick="selectCategoryFromDrawer('ramadan2027')">
         <strong>عروض رمضان 2027 🌙</strong>
-        <span>تشكيلة مميزة للشهر الكريم</span>
+        <span>تشكيلات مختارة للشهر الكريم</span>
       </button>
     </div>
 
-    <a href="#policiesSection" class="drawer-link" onclick="closeAllModals()">
-      <span>📜 السياسات والشحن</span>
-      <span>←</span>
-    </a>
+    <button class="drawer-link" type="button" onclick="closeAllOverlays(); openCartSheet();">
+      <span id="drawerCartText">سلة التسوق</span>
+      <span id="drawerCartCount">0</span>
+    </button>
 
-    <a href="https://wa.me/201091882088" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
-      <span>💬 واتساب الأوردرات</span>
+    <button class="drawer-link" type="button" onclick="closeAllOverlays(); openAccountSheet();">
+      <span id="drawerAccountText">حسابي وبيانات التوصيل</span>
+      <span>👤</span>
+    </button>
+
+    <a class="drawer-link" href="#policiesSection" onclick="closeAllOverlays()">
+      <span id="drawerPoliciesText">الشروط والسياسات</span>
+      <span>📜</span>
     </a>
   </aside>
 
-  <!-- نافذة السلة السفلية -->
-  <div class="bottom-sheet" id="cartSheet">
+  <!-- نافذة السلة وطلب الأوردر -->
+  <div class="bottom-sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle">
     <div class="drawer-header">
-      <h3>🛒 سلة المشتريات</h3>
-      <button class="close-btn" onclick="closeAllModals()">✕</button>
+      <h3 id="cartSheetTitle">🛒 سلة التسوق</h3>
+      <button class="close-btn" type="button" onclick="closeAllOverlays()">✕</button>
     </div>
-    <div class="sheet-scroll">
-      <div class="free-ship-pill">
-        التوصيل داخل الإسكندرية (30 ج.م) — مجاني للطلبات فوق 1000 ج.م
-      </div>
-      <div id="modalCartContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
-      <div id="modalCheckoutWrapper" style="display:none; flex-direction:column; gap:10px;"></div>
-    </div>
+    <div class="sheet-scroll" id="cartSheetBody"></div>
   </div>
 
-  <!-- نافذة الحساب والمفضلة -->
-  <div class="bottom-sheet" id="accountSheet">
+  <!-- نافذة الحساب وبيانات العميلة -->
+  <div class="bottom-sheet" id="accountSheet" role="dialog" aria-modal="true" aria-labelledby="accountSheetTitle">
     <div class="drawer-header">
-      <h3 id="accountSheetTitle">👤 حسابي والمفضلة</h3>
-      <button class="close-btn" onclick="closeAllModals()">✕</button>
+      <h3 id="accountSheetTitle">👤 حسابي وبيانات التوصيل</h3>
+      <button class="close-btn" type="button" onclick="closeAllOverlays()">✕</button>
     </div>
-    <div class="sheet-scroll">
-      <div class="saved-profile-box">
-        <div class="saved-profile-header">
-          <strong style="color:var(--accent-dark);">بيانات التوصيل المحفوظة</strong>
-          <span class="saved-badge" id="profileStatusBadge">غير محفوظة</span>
-        </div>
-        <div class="form-group">
-          <label>الاسم بالكامل</label>
-          <input type="text" id="profName" class="form-input" placeholder="اكتبي اسمك هنا" />
-        </div>
-        <div class="form-group">
-          <label>رقم الموبايل (واتساب)</label>
-          <input type="tel" id="profPhone" class="form-input" placeholder="01xxxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label>المنطقة (الإسكندرية فقط)</label>
-          <input type="text" id="profArea" class="form-input" placeholder="مثال: سيدي بشر، سموحة، محطة الرمل..." />
-        </div>
-        <div class="form-group">
-          <label>العنوان بالتفصيل</label>
-          <input type="text" id="profAddress" class="form-input" placeholder="اسم الشارع، رقم العقار، الدور" />
-        </div>
-        <button class="btn-primary" onclick="saveProfile()">حفظ البيانات للطلبات القادمة</button>
-      </div>
-
-      <div style="margin-top:8px;">
-        <h4 style="color:var(--accent-dark); margin-bottom:10px;">❤️ المنتجات المفضلة</h4>
-        <div id="favoritesListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
-    </div>
+    <div class="sheet-scroll" id="accountSheetBody"></div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "201091882088";
-    const SHIPPING_FEE = 30;
+    const WHATSAPP_NUMBER = '201091882088';
+    const ALEX_SHIPPING_FEE = 30;
     const FREE_SHIPPING_THRESHOLD = 1000;
+
+    const CATEGORY_QUOTES = {
+      all: 'اختاري القسم المناسب لإطلالتك اليومية أو المناسبات — توصيل الإسكندرية 30 ج.م ومجاني فوق 1000 ج.م.',
+      satin: 'إسدالات ستان بانسيابية راقية ولمعة ناعمة تناسب ذوقك الهادئ.',
+      viscose: 'إسدالات فسكوز خفيفة ومريحة لحركة سلسة طوال اليوم.',
+      cotton: 'إسدالات قطن عملية وناعمة على البشرة لكل يوم.',
+      velvet: 'إسدالات قطيفة بلمسة دافئة وحضور أنيق في الأجواء الباردة.',
+      ramadan2027: 'عروض رمضان 2027 🌙 — قطع مختارة بعناية لسكينة الشهر الكريم.'
+    };
 
     const PRODUCTS = [
       {
-        id: "p1",
-        category: "satin",
-        nameAr: "إسدال ستان ملكي مطرز",
-        nameEn: "Royal Embroidered Satin Isdal",
-        descAr: "قماش ستان ناعم بلمعة هادئة وتطريز ذهبي أنيق، مريح جداً في اللبس.",
-        descEn: "Soft satin fabric with subtle sheen and elegant gold embroidery.",
-        size: "وان سايز (يلبس حتى 110 كيلو)",
+        id: 'st-01',
+        title: 'إسدال ستان ملكي — وردي هادئ',
+        category: 'satin',
         price: 550,
-        oldPrice: 680,
-        img: ""
+        oldPrice: 650,
+        size: 'فري سايز (مريح)',
+        desc: 'خامة ستان ناعمة بانسيابية أنيقة مع طرحة متناسقة.',
+        image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80'
       },
       {
-        id: "p2",
-        category: "viscose",
-        nameAr: "إسدال فسكوز مشجر بارد",
-        nameEn: "Floral Cool Viscose Isdal",
-        descAr: "فسكوز عالي الجودة غير شفاف وبارد للصلاة والاستقبال اليومي.",
-        descEn: "High-quality opaque cool viscose for daily prayer and homewear.",
-        size: "وان سايز (يلبس حتى 115 كيلو)",
-        price: 420,
-        oldPrice: 500,
-        img: ""
+        id: 'vs-01',
+        title: 'إسدال فسكوز عملي — موف فاتح',
+        category: 'viscose',
+        price: 480,
+        oldPrice: null,
+        size: 'فري سايز',
+        desc: 'ملمس فسكوز خفيف وبارد مناسب للاستخدام اليومي داخل المنزل وخارجه.',
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80'
       },
       {
-        id: "p3",
-        category: "cotton",
-        nameAr: "إسدال قطن مصري صافي",
-        nameEn: "Pure Egyptian Cotton Isdal",
-        descAr: "قطن 100% ناعم على البشرة مع طرحة متصلة واسعة وعملية.",
-        descEn: "100% soft cotton with attached wide practical scarf.",
-        size: "وان سايز (يلبس حتى 110 كيلو)",
-        price: 460,
-        oldPrice: 550,
-        img: ""
+        id: 'ct-01',
+        title: 'إسدال قطن طبيعي — أوف وايت',
+        category: 'cotton',
+        price: 450,
+        oldPrice: 520,
+        size: 'فري سايز',
+        desc: 'قطن مريح وثابت الغسيل يمنحك راحة تامة طوال اليوم.',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
       },
       {
-        id: "p4",
-        category: "velvet",
-        nameAr: "إسدال قطيفة هايدي فاخر",
-        nameEn: "Luxury Velvet Isdal",
-        descAr: "قطيفة ناعمة دافئة بقصة انسيابية تمنحك راحة وأناقة.",
-        descEn: "Soft warm velvet with flowing cut for comfort and elegance.",
-        size: "وان سايز (يلبس حتى 115 كيلو)",
-        price: 590,
+        id: 'vl-01',
+        title: 'إسدال قطيفة دافئ — عنابي',
+        category: 'velvet',
+        price: 620,
         oldPrice: 720,
-        img: ""
+        size: 'فري سايز',
+        desc: 'قطيفة ناعمة كثيفة بتصميم واسع مريح للشتاء.',
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'rm-01',
+        title: 'طقم رمضان 2027 المميز — ستان وفسكوز',
+        category: 'ramadan2027',
+        price: 890,
+        oldPrice: 1050,
+        size: 'فري سايز',
+        desc: 'إصدار خاص لرمضان 2027 بتفاصيل هادئة وخامة مريحة.',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80'
       }
     ];
 
-    const CATEGORY_QUOTES = {
-      all: "اختاري القسم المناسب لإطلالتك اليومية أو المناسبات.",
-      satin: "إسدالات الستان: نعومة فاخرة وانسيابية تليق بمناسباتك الخاصة.",
-      viscose: "إسدالات الفسكوز: خفة وبرودة مثالية لراحة تدوم طوال اليوم.",
-      cotton: "إسدالات القطن: خامة طبيعية ناعمة وتهوية ممتازة في كل الأوقات.",
-      velvet: "إسدالات القطيفة: دفء وأناقة ملكية بتفاصيل راقية.",
-      ramadan2027: "🌙 عروض رمضان 2027: تشكيلة مختارة بأسعار مميزة للشهر الكريم."
+    let state = {
+      lang: 'ar',
+      category: 'all',
+      cart: JSON.parse(localStorage.getItem('sh_brand_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('sh_brand_wishlist') || '[]'),
+      customer: JSON.parse(localStorage.getItem('sh_brand_customer') || '{"name":"","phone":"","area":"","address":""}')
     };
 
-    let currentLang = "ar";
-    let activeCategory = "all";
-    let cart = JSON.parse(localStorage.getItem("sh_cart") || "[]");
-    let favorites = JSON.parse(localStorage.getItem("sh_fav") || "[]");
-    let userProfile = JSON.parse(localStorage.getItem("sh_profile") || "null");
-
     function saveState() {
-      localStorage.setItem("sh_cart", JSON.stringify(cart));
-      localStorage.setItem("sh_fav", JSON.stringify(favorites));
+      localStorage.setItem('sh_brand_cart', JSON.stringify(state.cart));
+      localStorage.setItem('sh_brand_wishlist', JSON.stringify(state.wishlist));
+      localStorage.setItem('sh_brand_customer', JSON.stringify(state.customer));
       updateBadges();
-      renderCartUI();
-      renderFavoritesUI();
     }
 
     function updateBadges() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("topCartBadge").textContent = totalItems;
-      document.getElementById("bottomCartBadge").textContent = totalItems;
-      document.getElementById("bottomFavBadge").textContent = favorites.length;
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const topBadge = document.getElementById('topCartBadge');
+      const bottomBadge = document.getElementById('bottomCartBadge');
+      const drawerCount = document.getElementById('drawerCartCount');
+      if (topBadge) topBadge.textContent = totalQty;
+      if (bottomBadge) bottomBadge.textContent = totalQty;
+      if (drawerCount) drawerCount.textContent = totalQty;
     }
 
     function selectCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
+      state.category = cat;
+      document.querySelectorAll('#categoryTabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      document.getElementById("activeCategoryQuote").textContent = CATEGORY_QUOTES[cat] || "";
+      const quoteEl = document.getElementById('activeCategoryQuote');
+      if (quoteEl) {
+        quoteEl.textContent = CATEGORY_QUOTES[cat] || CATEGORY_QUOTES.all;
+      }
       renderProducts();
     }
 
-    function renderProducts() {
-      const container = document.getElementById("productsContainer");
-      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    function selectCategoryFromDrawer(cat) {
+      closeAllOverlays();
+      selectCategory(cat);
+      document.getElementById('productsSection')?.scrollIntoView({ behavior: 'smooth' });
+    }
 
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "all" || p.category === activeCategory;
-        const matchQuery = !query ||
-          p.nameAr.toLowerCase().includes(query) ||
-          p.nameEn.toLowerCase().includes(query) ||
-          p.descAr.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
+    function focusSearch() {
+      const section = document.getElementById('productsSection');
+      const input = document.getElementById('searchInput');
+      section?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => input?.focus(), 250);
+    }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state-box">لا توجد منتجات متاحة في هذا القسم حالياً — ترقبوا الجديد قريباً ✨</div>`;
-        return;
-      }
-
-      container.innerHTML = `<div class="products-grid">${filtered.map(p => {
-        const isFav = favorites.includes(p.id);
-        const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
-        const imgHtml = p.img
-          ? `<img src="${p.img}" alt="${p.nameAr}">`
-          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent-dark);font-weight:800;font-size:1.1rem;background:radial-gradient(circle, rgba(166,99,118,0.14), #f4ebe4);">𝐒𝐇 𝐁𝐑𝐀𝐍𝐃</div>`;
-
-        return `
-          <div class="product-card">
-            <div class="product-img-box">
-              ${imgHtml}
-              ${discount > 0 ? `<span class="discount-pill">خصم ${discount}%</span>` : ""}
-              <button class="wish-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${p.id}')" title="المفضلة">
-                ${isFav ? "❤️" : "🤍"}
-              </button>
-            </div>
-            <div class="product-body">
-              <div class="product-title">${currentLang === "ar" ? p.nameAr : p.nameEn}</div>
-              <div class="product-desc">${currentLang === "ar" ? p.descAr : p.descEn}</div>
-              <div class="size-tag">📏 ${p.size}</div>
-              <div class="price-row">
-                <span class="price-now">${p.price} ج.م</span>
-                ${p.oldPrice ? `<span class="price-old">${p.oldPrice} ج.م</span>` : ""}
-              </div>
-              <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="addToCart('${p.id}')">
-                🛒 أضيفي للسلة
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("")}</div>`;
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) state.wishlist.splice(idx, 1);
+      else state.wishlist.push(productId);
+      saveState();
+      renderProducts();
     }
 
     function addToCart(productId) {
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: productId, qty: 1 });
-      }
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...product, qty: 1 });
       saveState();
+      openCartSheet();
     }
 
     function updateQty(productId, delta) {
-      const index = cart.findIndex(item => item.id === productId);
-      if (index === -1) return;
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
       saveState();
+      renderCartSheet();
     }
 
     function removeFromCart(productId) {
-      cart = cart.filter(item => item.id !== productId);
+      state.cart = state.cart.filter(item => item.id !== productId);
       saveState();
+      renderCartSheet();
     }
 
-    function toggleFavorite(productId) {
-      if (favorites.includes(productId)) {
-        favorites = favorites.filter(id => id !== productId);
-      } else {
-        favorites.push(productId);
-      }
-      saveState();
-      renderProducts();
+    function calculateShipping(subtotal) {
+      if (subtotal <= 0) return 0;
+      return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : ALEX_SHIPPING_FEE;
     }
 
-    function renderCartUI() {
-      const modalContainer = document.getElementById("modalCartContainer");
-      const modalWrap = document.getElementById("modalCheckoutWrapper");
+    function renderProducts() {
+      const container = document.getElementById('productsContainer');
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
 
-      if (cart.length === 0) {
-        modalContainer.innerHTML = `<div class="empty-state-box">سلة المشتريات فارغة حالياً 🛍️</div>`;
-        modalWrap.style.display = "none";
-        modalWrap.innerHTML = "";
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const matchQuery = !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state-box">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
         return;
       }
 
-      let subtotal = 0;
-      const itemsHtml = cart.map(item => {
-        const product = PRODUCTS.find(p => p.id === item.id);
-        if (!product) return "";
-        const lineTotal = product.price * item.qty;
-        subtotal += lineTotal;
+      container.innerHTML = `
+        <div class="products-grid">
+          ${filtered.map(p => {
+            const isWished = state.wishlist.includes(p.id);
+            const discountText = p.oldPrice && p.oldPrice > p.price
+              ? `<span class="discount-pill">وفر ${p.oldPrice - p.price} ج.م</span>`
+              : '';
+            const oldPriceText = p.oldPrice && p.oldPrice > p.price
+              ? `<span class="price-old">${p.oldPrice} ج.م</span>`
+              : '';
+            return `
+              <article class="product-card">
+                <div class="product-img-box">
+                  <img src="${p.image}" alt="${p.title}" loading="lazy">
+                  ${discountText}
+                  <button class="wish-btn ${isWished ? 'active' : ''}" type="button" onclick="toggleWishlist('${p.id}')" title="المفضلة">
+                    ${isWished ? '♥' : '♡'}
+                  </button>
+                </div>
+                <div class="product-body">
+                  <h3 class="product-title">${p.title}</h3>
+                  <p class="product-desc">${p.desc}</p>
+                  <span class="size-tag">📏 ${p.size}</span>
+                  <div class="price-row">
+                    <span class="price-now">${p.price} ج.م</span>
+                    ${oldPriceText}
+                  </div>
+                  <button class="btn-primary" type="button" onclick="addToCart('${p.id}')" style="margin-top: 8px; width: 100%;">
+                    أضيفي إلى السلة 🛒
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
 
-        return `
-          <div class="cart-item-card">
-            <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;background:#f4ebe4;color:var(--accent-dark);font-weight:800;font-size:0.75rem;">
-              ${product.img ? `<img src="${product.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">` : "SH"}
-            </div>
-            <div>
-              <div class="cart-item-top">
-                <div>
-                  <div class="cart-item-name">${product.nameAr}</div>
-                  <div class="cart-item-meta">${product.size} • ${product.price} ج.م</div>
-                </div>
-                <button class="remove-item-btn" onclick="removeFromCart('${product.id}')">🗑️</button>
-              </div>
-              <div class="cart-item-bottom">
-                <div class="qty-control">
-                  <button onclick="updateQty('${product.id}', -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button onclick="updateQty('${product.id}', 1)">+</button>
-                </div>
-                <strong style="color:var(--accent-dark);">${lineTotal} ج.م</strong>
-              </div>
-            </div>
+    function openCartSheet() {
+      closeAllOverlays();
+      renderCartSheet();
+      document.getElementById('overlayBackdrop').classList.add('open');
+      document.getElementById('cartSheet').classList.add('open');
+    }
+
+    function openAccountSheet() {
+      closeAllOverlays();
+      renderAccountSheet();
+      document.getElementById('overlayBackdrop').classList.add('open');
+      document.getElementById('accountSheet').classList.add('open');
+    }
+
+    function openSideDrawer() {
+      closeAllOverlays();
+      document.getElementById('overlayBackdrop').classList.add('open');
+      document.getElementById('sideDrawer').classList.add('open');
+    }
+
+    function closeAllOverlays() {
+      document.getElementById('overlayBackdrop')?.classList.remove('open');
+      document.getElementById('sideDrawer')?.classList.remove('open');
+      document.getElementById('cartSheet')?.classList.remove('open');
+      document.getElementById('accountSheet')?.classList.remove('open');
+    }
+
+    function renderCartSheet() {
+      const body = document.getElementById('cartSheetBody');
+      if (!state.cart.length) {
+        body.innerHTML = `
+          <div class="empty-state-box">
+            السلة فارغة حالياً. اختاري قطعة من الأقسام لإضافتها.
           </div>
         `;
-      }).join("");
+        return;
+      }
 
-      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal);
       const total = subtotal + shipping;
-      const nameVal = userProfile?.name || "";
-      const phoneVal = userProfile?.phone || "";
-      const areaVal = userProfile?.area || "";
-      const addrVal = userProfile?.address || "";
+      const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
-      modalContainer.innerHTML = itemsHtml;
-      modalWrap.style.display = "flex";
-      modalWrap.innerHTML = `
+      const shipBanner = remainingForFree > 0
+        ? `<div class="free-ship-pill">أضيفي منتجات بقيمة ${remainingForFree} ج.م للحصول على شحن مجاني داخل الإسكندرية (الشحن الحالي 30 ج.م).</div>`
+        : `<div class="free-ship-pill">✨ مبروك! حصلتِ على شحن مجاني داخل الإسكندرية.</div>`;
+
+      const itemsHtml = state.cart.map(item => `
+        <div class="cart-item-card">
+          <img class="cart-item-img" src="${item.image}" alt="${item.title}">
+          <div>
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-name">${item.title}</div>
+                <div class="cart-item-meta">${item.size} • ${item.price} ج.م للقطعة</div>
+              </div>
+              <button class="remove-item-btn" type="button" onclick="removeFromCart('${item.id}')" title="حذف">🗑</button>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="qty-control">
+                <button type="button" onclick="updateQty('${item.id}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateQty('${item.id}', 1)">+</button>
+              </div>
+              <strong style="color: var(--accent-dark); font-size: 0.92rem;">${item.price * item.qty} ج.م</strong>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        ${shipBanner}
+        ${itemsHtml}
+
+        <div class="form-group">
+          <label for="orderName">الاسم *</label>
+          <input id="orderName" class="form-input" type="text" value="${state.customer.name || ''}" placeholder="اكتبي اسمك">
+        </div>
+        <div class="form-group">
+          <label for="orderPhone">رقم الموبايل *</label>
+          <input id="orderPhone" class="form-input" type="tel" value="${state.customer.phone || ''}" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="orderArea">المنطقة داخل الإسكندرية *</label>
+          <input id="orderArea" class="form-input" type="text" value="${state.customer.area || ''}" placeholder="مثال: سيدي بشر / سموحة / المنتزه (التوصيل داخل الإسكندرية فقط باستثناء العجمي)">
+        </div>
+        <div class="form-group">
+          <label for="orderAddress">العنوان بالتفصيل *</label>
+          <input id="orderAddress" class="form-input" type="text" value="${state.customer.address || ''}" placeholder="الشارع، رقم العقار، الدور">
+        </div>
+
         <div class="summary-box">
-          <div class="summary-line"><span>المجموع الفرعي:</span><span>${subtotal} ج.م</span></div>
-          <div class="summary-line"><span>التوصيل (الإسكندرية فقط):</span><span>${shipping === 0 ? "مجاني 🎉" : shipping + " ج.م"}</span></div>
-          <div class="summary-line total"><span>الإجمالي النهائي:</span><span>${total} ج.م</span></div>
+          <div class="summary-line">
+            <span>إجمالي المنتجات</span>
+            <span>${subtotal} ج.م</span>
+          </div>
+          <div class="summary-line">
+            <span>توصيل الإسكندرية</span>
+            <span>${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}</span>
+          </div>
+          <div class="summary-line total">
+            <span>الإجمالي النهائي</span>
+            <span>${total} ج.م</span>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label>الاسم بالكامل *</label>
-          <input type="text" id="modal_name" class="form-input" value="${nameVal}" placeholder="اكتبي اسمك" />
-        </div>
-        <div class="form-group">
-          <label>رقم الموبايل *</label>
-          <input type="tel" id="modal_phone" class="form-input" value="${phoneVal}" placeholder="01xxxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label>المنطقة داخل الإسكندرية (باستثناء العجمي) *</label>
-          <input type="text" id="modal_area" class="form-input" value="${areaVal}" placeholder="مثال: سيدي بشر / سموحة / لوران" />
-        </div>
-        <div class="form-group">
-          <label>العنوان بالتفصيل *</label>
-          <input type="text" id="modal_address" class="form-input" value="${addrVal}" placeholder="الشارع، رقم العمارة، الشقة" />
-        </div>
-
-        <button class="whatsapp-btn" onclick="sendOrderToWhatsApp()">
-          <span>📲 إتمام الطلب عبر واتساب (${total} ج.م)</span>
+        <button class="whatsapp-btn" type="button" onclick="submitOrderToWhatsApp(${subtotal}, ${shipping}, ${total})">
+          إرسال الطلب عبر واتساب 💬
         </button>
       `;
     }
 
-    function sendOrderToWhatsApp() {
-      const name = document.getElementById("modal_name").value.trim();
-      const phone = document.getElementById("modal_phone").value.trim();
-      const area = document.getElementById("modal_area").value.trim();
-      const address = document.getElementById("modal_address").value.trim();
+    function submitOrderToWhatsApp(subtotal, shipping, total) {
+      const name = document.getElementById('orderName')?.value.trim() || '';
+      const phone = document.getElementById('orderPhone')?.value.trim() || '';
+      const area = document.getElementById('orderArea')?.value.trim() || '';
+      const address = document.getElementById('orderAddress')?.value.trim() || '';
 
       if (!name || !phone || !area || !address) {
-        alert("يرجى إدخال الاسم ورقم الموبايل والمنطقة والعنوان بالتفصيل لإتمام الطلب.");
+        alert('يرجى إدخال الاسم ورقم الموبايل والمنطقة والعنوان داخل الإسكندرية لإتمام الطلب.');
         return;
       }
 
-      userProfile = { name, phone, area, address };
-      localStorage.setItem("sh_profile", JSON.stringify(userProfile));
-      loadProfileFields();
+      state.customer = { name, phone, area, address };
+      saveState();
 
-      let subtotal = 0;
-      const lines = cart.map((item, idx) => {
-        const p = PRODUCTS.find(prod => prod.id === item.id);
-        const itemTotal = p.price * item.qty;
-        subtotal += itemTotal;
-        return `${idx + 1}. ${p.nameAr} (الكمية: ${item.qty}) = ${itemTotal} ج.م`;
-      });
-
-      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-      const total = subtotal + shipping;
-
-      const message = [
-        "✨ *طلب جديد من متجر SH BRAND* ✨",
-        "------------------------",
-        "*المنتجات:*",
-        ...lines,
-        "------------------------",
-        `المجموع الفرعي: ${subtotal} ج.م`,
-        `الشحن (الإسكندرية): ${shipping === 0 ? "مجاني" : shipping + " ج.م"}`,
-        `*الإجمالي المطلوب: ${total} ج.م*`,
-        "------------------------",
-        "*بيانات العميلة:*",
+      const lines = [
+        'طلب جديد من متجر *𝑆𝐻 𝐵𝑅𝐴𝑁𝐷*:',
+        '----------------------------',
+        ...state.cart.map(i => `• ${i.title} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`),
+        '----------------------------',
+        `إجمالي المنتجات: ${subtotal} ج.م`,
+        `الشحن (الإسكندرية): ${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}`,
+        `*الإجمالي النهائي: ${total} ج.م*`,
+        '',
         `الاسم: ${name}`,
         `الموبايل: ${phone}`,
         `المنطقة: ${area}`,
         `العنوان: ${address}`
-      ].join("\n");
+      ];
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank");
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    function loadProfileFields() {
-      if (userProfile) {
-        document.getElementById("profName").value = userProfile.name || "";
-        document.getElementById("profPhone").value = userProfile.phone || "";
-        document.getElementById("profArea").value = userProfile.area || "";
-        document.getElementById("profAddress").value = userProfile.address || "";
-        document.getElementById("profileStatusBadge").textContent = "محفوظة ✓";
-      }
-    }
+    function renderAccountSheet() {
+      const body = document.getElementById('accountSheetBody');
+      const c = state.customer;
+      const hasSaved = Boolean(c.name || c.phone || c.area || c.address);
 
-    function saveProfile() {
-      const name = document.getElementById("profName").value.trim();
-      const phone = document.getElementById("profPhone").value.trim();
-      const area = document.getElementById("profArea").value.trim();
-      const address = document.getElementById("profAddress").value.trim();
-
-      userProfile = { name, phone, area, address };
-      localStorage.setItem("sh_profile", JSON.stringify(userProfile));
-      loadProfileFields();
-      renderCartUI();
-      alert("تم حفظ بياناتك بنجاح!");
-    }
-
-    function renderFavoritesUI() {
-      const container = document.getElementById("favoritesListContainer");
-      if (favorites.length === 0) {
-        container.innerHTML = `<div class="empty-state-box">لا توجد منتجات في المفضلة بعد 🤍</div>`;
-        return;
-      }
-
-      container.innerHTML = favorites.map(id => {
-        const p = PRODUCTS.find(prod => prod.id === id);
-        if (!p) return "";
-        return `
-          <div class="cart-item-card" style="grid-template-columns: 1fr auto;">
-            <div>
-              <div class="cart-item-name">${p.nameAr}</div>
-              <div class="cart-item-meta">${p.price} ج.م</div>
+      body.innerHTML = `
+        ${hasSaved ? `
+          <div class="saved-profile-box">
+            <div class="saved-profile-header">
+              <strong style="color: var(--accent-dark);">البيانات المحفوظة</strong>
+              <span class="saved-badge">محفوظة ✓</span>
             </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn-primary" style="padding:6px 12px; font-size:0.8rem;" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
-              <button class="remove-item-btn" onclick="toggleFavorite('${p.id}')">✕</button>
-            </div>
+            <div style="font-size: 0.85rem;">الاسم: <strong>${c.name || '-'}</strong></div>
+            <div style="font-size: 0.85rem;">الموبايل: <strong>${c.phone || '-'}</strong></div>
+            <div style="font-size: 0.85rem;">المنطقة: <strong>${c.area || '-'}</strong></div>
+            <div style="font-size: 0.85rem;">العنوان: <strong>${c.address || '-'}</strong></div>
           </div>
-        `;
-      }).join("");
+        ` : ''}
+
+        <div class="form-group">
+          <label for="accName">الاسم</label>
+          <input id="accName" class="form-input" type="text" value="${c.name || ''}" placeholder="الاسم الكامل">
+        </div>
+        <div class="form-group">
+          <label for="accPhone">رقم الموبايل</label>
+          <input id="accPhone" class="form-input" type="tel" value="${c.phone || ''}" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="accArea">المنطقة داخل الإسكندرية</label>
+          <input id="accArea" class="form-input" type="text" value="${c.area || ''}" placeholder="المنطقة داخل الإسكندرية">
+        </div>
+        <div class="form-group">
+          <label for="accAddress">العنوان بالتفصيل</label>
+          <input id="accAddress" class="form-input" type="text" value="${c.address || ''}" placeholder="العنوان">
+        </div>
+
+        <button class="btn-primary" type="button" onclick="saveCustomerProfile()">حفظ البيانات</button>
+      `;
     }
 
-    function openSideDrawer() {
-      closeAllModals();
-      document.getElementById("globalOverlay").classList.add("open");
-      document.getElementById("sideDrawer").classList.add("open");
-    }
-
-    function openCartSheet() {
-      closeAllModals();
-      document.getElementById("globalOverlay").classList.add("open");
-      document.getElementById("cartSheet").classList.add("open");
-    }
-
-    function openAccountSheet() {
-      closeAllModals();
-      loadProfileFields();
-      renderFavoritesUI();
-      document.getElementById("globalOverlay").classList.add("open");
-      document.getElementById("accountSheet").classList.add("open");
-    }
-
-    function closeAllModals() {
-      document.getElementById("globalOverlay").classList.remove("open");
-      document.getElementById("sideDrawer").classList.remove("open");
-      document.getElementById("cartSheet").classList.remove("open");
-      document.getElementById("accountSheet").classList.remove("open");
-    }
-
-    function setBottomActive(id) {
-      document.querySelectorAll(".bottom-nav-item").forEach(el => el.classList.remove("active"));
-      const target = document.getElementById(id);
-      if (target) target.classList.add("active");
-    }
-
-    function focusSearch() {
-      scrollToProducts();
-      setTimeout(() => document.getElementById("searchInput").focus(), 300);
-    }
-
-    function scrollToProducts() {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+    function saveCustomerProfile() {
+      state.customer = {
+        name: document.getElementById('accName')?.value.trim() || '',
+        phone: document.getElementById('accPhone')?.value.trim() || '',
+        area: document.getElementById('accArea')?.value.trim() || '',
+        address: document.getElementById('accAddress')?.value.trim() || ''
+      };
+      saveState();
+      renderAccountSheet();
     }
 
     function toggleLanguage() {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = currentLang === "ar" ? "EN" : "عربي";
-      renderProducts();
+      const html = document.documentElement;
+      const btn = document.getElementById('langBtn');
+      if (state.lang === 'ar') {
+        state.lang = 'en';
+        html.lang = 'en';
+        html.dir = 'ltr';
+        btn.textContent = 'AR';
+        document.getElementById('topSlogan').textContent = 'Serenity of Your Heart in Your Elegance';
+        document.getElementById('heroTitle').textContent = 'Serenity of Your Heart in Your Elegance';
+        document.getElementById('heroDesc').textContent = 'Curated modest pieces and soft fabrics crafted for calm presence and everyday comfort.';
+        document.getElementById('heroShopBtn').textContent = 'Shop Now';
+        document.getElementById('heroAccountBtn').textContent = '👤 My Account';
+        document.getElementById('productsHeading').textContent = 'Categories & Products';
+      } else {
+        state.lang = 'ar';
+        html.lang = 'ar';
+        html.dir = 'rtl';
+        btn.textContent = 'EN';
+        document.getElementById('topSlogan').textContent = 'سكينة قلبك في أناقتك';
+        document.getElementById('heroTitle').textContent = 'سكينة قلبك في أناقتك';
+        document.getElementById('heroDesc').textContent = 'إسدالات وإطلالات مختارة بعناية بخامات راقية وتفاصيل تمنحك راحة وحضوراً هادئاً.';
+        document.getElementById('heroShopBtn').textContent = 'تسوقي الآن';
+        document.getElementById('heroAccountBtn').textContent = '👤 حسابي';
+        document.getElementById('productsHeading').textContent = 'الأقسام والمنتجات';
+      }
     }
 
-    loadProfileFields();
     updateBadges();
     renderProducts();
-    renderCartUI();
-    renderFavoritesUI();
   </script>
 </body>
 </html>
